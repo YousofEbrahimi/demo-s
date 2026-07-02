@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جاذب‌ها | اکسپارک</title>
+  <link rel="stylesheet" href="../../shared/css/base.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../index.html" class="logo">اکس<span>پارک</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html">خانه</a>
+        <a href="attractions.html" class="active">جاذب‌ها</a>
+        <a href="tickets.html">بلیط</a>
+        <a href="about.html">درباره ما</a>
+        <a href="contact.html">تماس</a>
+      </nav>
+      <button class="mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('active')" aria-label="منو"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>جاذب‌ها و <span>سرگرمی‌ها</span></h1>
+      <p>بیش از ۴۰ جاذبه مهیج با تکنولوژی پیشرفته</p>
+    </div>
+  </section>
+
+  <section class="section-dark">
+    <div class="container">
+      <div class="filter-buttons">
+        <button class="filter-btn active" onclick="filterAttractions('all')">همه</button>
+        <button class="filter-btn" onclick="filterAttractions('thrilling')">هیجانی</button>
+        <button class="filter-btn" onclick="filterAttractions('family')">خانوادگی</button>
+        <button class="filter-btn" onclick="filterAttractions('tech')">تکنولوژی</button>
+        <button class="filter-btn" onclick="filterAttractions('water')">آبی</button>
+      </div>
+
+      <div class="attraction-showcase" id="attractionsGrid">
+        <div class="attraction-item" data-category="thrilling">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/xpark-ride1/600/400" alt="قطار هوایی اکستریم"></div>
+          <div class="attraction-details">
+            <span class="tag" style="background: rgba(220,38,38,0.2); color: #DC2626;">هیجانی</span>
+            <h3>قطار هوایی اکستریم</h3>
+            <p>سرعت ۱۲۰ کیلومتر در ساعت در تاریکی مطلق با افکت‌های نوری خیره‌کننده</p>
+          </div>
+        </div>
+
+        <div class="attraction-item" data-category="tech">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/xpark-attraction1/600/400" alt="واقعیت مجازی XXL"></div>
+          <div class="attraction-details">
+            <span class="tag" style="background: rgba(124,58,237,0.2); color: #7C3AED;">تکنولوژی</span>
+            <h3>واقعیت مجازی XXL</h3>
+            <p>سفر به دنیاهای دور با عینک‌های پیشرفته و حسگرهای حرکتی</p>
+          </div>
+        </div>
+
+        <div class="attraction-item" data-category="water">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/xpark-ride2/600/400" alt="سونامی آبی"></div>
+          <div class="attraction-details">
+            <span class="tag" style="background: rgba(16,185,129,0.2); color: #10B981;">آبی</span>
+            <h3>سونامی آبی</h3>
+            <p>قایق‌سواری در مسیری با امواج ۳ متری و آبشارهای مصنوعی</p>
+          </div>
+        </div>
+
+        <div class="attraction-item" data-category="family">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/xpark-attraction2/600/400" alt="قلعه تاریکی"></div>
+          <div class="attraction-details">
+            <span class="tag" style="background: rgba(245,158,11,0.2); color: #F59E0B;">خانوادگی</span>
+            <h3>قلعه تاریکی</h3>
+            <p>ماجراجویی تعاملی در فضایی تاریک با معماهای چالشی</p>
+          </div>
+        </div>
+
+        <div class="attraction-item" data-category="thrilling">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/xpark-ride3/600/400" alt="چرخ و فلک اکستریم"></div>
+          <div class="attraction-details">
+            <span class="tag" style="background: rgba(220,38,38,0.2); color: #DC2626;">هیجانی</span>
+            <h3>چرخ و فلک اکستریم</h3>
+            <p>نمای ۳۶۰ درجه از شهر در ارتفاع ۶۰ متری با چرخش ۳۶۰ درجه</p>
+          </div>
+        </div>
+
+        <div class="attraction-item" data-category="tech">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/xpark-attraction3/600/400" alt="ربات‌های جنگجو"></div>
+          <div class="attraction-details">
+            <span class="tag" style="background: rgba(124,58,237,0.2); color: #7C3AED;">تکنولوژی</span>
+            <h3>ربات‌های جنگجو</h3>
+            <p>مسابقه ربات‌های هوشمند در میدان نبرد با کنترل از راه دور</p>
+          </div>
+        </div>
+
+        <div class="attraction-item" data-category="family">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/xpark-attraction4/600/400" alt="چرخ و فلک فضایی"></div>
+          <div class="attraction-details">
+            <span class="tag" style="background: rgba(245,158,11,0.2); color: #F59E0B;">خانوادگی</span>
+            <h3>چرخ و فلک فضایی</h3>
+            <p>چرخ و فلک فضایی با نورپردازی کهکشانی و موسیقی اتمسفریک</p>
+          </div>
+        </div>
+
+        <div class="attraction-item" data-category="water">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/xpark-ride4/600/400" alt="پارک آبی اکستریم"></div>
+          <div class="attraction-details">
+            <span class="tag" style="background: rgba(16,185,129,0.2); color: #10B981;">آبی</span>
+            <h3>پارک آبی اکستریم</h3>
+            <p>سرسره‌های آبی با ارتفاع ۲۰ متری و استخر موج با امواج ۲ متری</p>
+          </div>
+        </div>
+
+        <div class="attraction-item" data-category="thrilling">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/xpark-ride5/600/400" alt="ماشین‌سواری سرعت"></div>
+          <div class="attraction-details">
+            <span class="tag" style="background: rgba(220,38,38,0.2); color: #DC2626;">هیجانی</span>
+            <h3>ماشین‌سواری سرعت</h3>
+            <p>مسابقه با ماشین‌های الکتریکی با حداکثر سرعت ۸۰ کیلومتر در ساعت</p>
+          </div>
+        </div>
+
+        <div class="attraction-item" data-category="tech">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/xpark-attraction5/600/400" alt="گیمینگ آرنا"></div>
+          <div class="attraction-details">
+            <span class="tag" style="background: rgba(124,58,237,0.2); color: #7C3AED;">تکنولوژی</span>
+            <h3>گیمینگ آرنا</h3>
+            <p>مجهز به جدیدترین کنسول‌ها و کامپیوترهای گیمینگ با مانیتورهای ۴K</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>آماده هستید؟</h2>
+      <p>همین الان بلیط خود را رزرو کنید</p>
+      <a href="tickets.html" class="btn">رزرو بلیط</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© ۱۴۰۵ اکسپارک. تمامی حقوق محفوظ است.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../shared/js/main.js"></script>
+  <script>
+    function filterAttractions(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      document.querySelectorAll('.attraction-item').forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

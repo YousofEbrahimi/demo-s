@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المپیک شاپ | تجهیزات پریمیوم ورزشی</title>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <span class="logo-accent">المپیک</span> شاپ
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active">خانه</a>
+      <a href="pages/shop.html">فروشگاه</a>
+      <a href="pages/categories.html">دسته‌بندی</a>
+      <a href="pages/about.html">درباره ما</a>
+      <a href="pages/contact.html">تماس</a>
+    </nav>
+    <div class="header-actions">
+      <div class="cart-icon" id="cartIcon" onclick="location.href='pages/shop.html'">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span class="cart-count" id="cartCount">۰</span>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container" style="display:flex;align-items:center;width:100%">
+    <div class="hero-content">
+      <span class="label"> Olympia Shop</span>
+      <h1>تجهیزاتی که <strong>ارزش</strong> تمرینت رو بالا می‌بره</h1>
+      <p>مجموعه‌ای دقت‌شده از بهترین تجهیزات ورزشی جهان. طراحی مینیمال، کیفیت بی‌نظیر، برای کسانی که کیفیت را ترجیح می‌دهند.</p>
+      <div class="hero-buttons">
+        <a href="pages/shop.html" class="btn-solid">مشاهده مجموعه</a>
+        <a href="pages/categories.html" class="btn-outline">راهنمای انتخاب</a>
+      </div>
+    </div>
+    <div class="hero-image"><img src="https://picsum.photos/seed/olympic-hero/500/500" alt="تجهیزات ورزشی پریمیوم المپیک شاپ" loading="lazy"></div>
+  </div>
+  <div class="hero-divider"></div>
+</section>
+
+<section class="products-section section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="label">مجموعه برگزیده</span>
+      <h2>محصولات <strong> منتخب</strong></h2>
+      <p>هر کدام از این محصولات با دقت انتخاب و بررسی شده‌اند</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card fade-in">
+        <div class="product-img"><img src="https://picsum.photos/seed/olympic-treadmill/400/300" alt="تردمیل هوشمند SmartRun X1" loading="lazy"></div>
+        <div class="product-info">
+          <span class="product-category">هوازی</span>
+          <h3>تردمیل هوشمند SmartRun X1</h3>
+          <div class="product-price">
+            <span class="price">۳۲,۰۰۰,۰۰۰ <small>تومان</small></span>
+            <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-img"><img src="https://picsum.photos/seed/olympic-dumbbell/400/300" alt="ست دمبل کروم Elite Set" loading="lazy"></div>
+        <div class="product-info">
+          <span class="product-category">قدرتی</span>
+          <h3>ست دمبل کروم Elite Set</h3>
+          <div class="product-price">
+            <span class="price">۱۲,۸۰۰,۰۰۰ <small>تومان</small></span>
+            <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-img"><img src="https://picsum.photos/seed/olympic-bike/400/300" alt="دوچرخه اسپینینگ VeloPro" loading="lazy"></div>
+        <div class="product-info">
+          <span class="product-category">هوازی</span>
+          <h3>دوچرخه اسپینینگ VeloPro</h3>
+          <div class="product-price">
+            <span class="price">۱۸,۵۰۰,۰۰۰ <small>تومان</small></span>
+            <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-img"><img src="https://picsum.photos/seed/olympic-rack/400/300" alt="ریک کراس‌فیت ProFrame" loading="lazy"></div>
+        <div class="product-info">
+          <span class="product-category">قدرتی</span>
+          <h3>ریک کراس‌فیت ProFrame</h3>
+          <div class="product-price">
+            <span class="price">۲۲,۰۰۰,۰۰۰ <small>تومان</small></span>
+            <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-img"><img src="https://picsum.photos/seed/olympic-foamroller/400/300" alt="فوم رولر سنگی ColdStone" loading="lazy"></div>
+        <div class="product-info">
+          <span class="product-category">بازیابی</span>
+          <h3>فوم رولر سنگی ColdStone</h3>
+          <div class="product-price">
+            <span class="price">۳,۲۰۰,۰۰۰ <small>تومان</small></span>
+            <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-img"><img src="https://picsum.photos/seed/olympic-bench/400/300" alt="نیمکت تنظیمی MasterBench" loading="lazy"></div>
+        <div class="product-info">
+          <span class="product-category">قدرتی</span>
+          <h3>نیمکت تنظیمی MasterBench</h3>
+          <div class="product-price">
+            <span class="price">۸,۹۰۰,۰۰۰ <small>تومان</small></span>
+            <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="editors-section section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="label">منتخب ویرایشگران</span>
+      <h2>انتخاب‌های <strong>ویژه</strong> ما</h2>
+      <p>محصولاتی که تیم ما به شخصه تایید می‌کند</p>
+    </div>
+    <div class="editors-grid">
+      <div class="editor-card fade-in">
+        <div class="editor-image"><img src="https://picsum.photos/seed/olympic-massager/400/300" alt="ماساژور بافت عمیق Pulse" loading="lazy"></div>
+        <div class="editor-info">
+          <span class="tag">پیشنهاد ویرایشگر</span>
+          <h3>ماساژور بافت عمیق Pulse</h3>
+          <span class="price">۴,۵۰۰,۰۰۰ <small>تومان</small></span>
+        </div>
+      </div>
+      <div class="editor-card fade-in">
+        <div class="editor-image"><img src="https://picsum.photos/seed/olympic-band/400/300" alt="کش مقاومتی Elite Band" loading="lazy"></div>
+        <div class="editor-info">
+          <span class="tag">محبوبترین</span>
+          <h3>کش مقاومتی Elite Band</h3>
+          <span class="price">۸۹۰,۰۰۰ <small>تومان</small></span>
+        </div>
+      </div>
+      <div class="editor-card fade-in">
+        <div class="editor-image"><img src="https://picsum.photos/seed/olympic-watch/400/300" alt="ساعت هوشمند ورزشی FitPulse" loading="lazy"></div>
+        <div class="editor-info">
+          <span class="tag">جدید</span>
+          <h3>ساعت هوشمند ورزشی FitPulse</h3>
+          <span class="price">۶,۲۰۰,۰۰۰ <small>تومان</small></span>
+        </div>
+      </div>
+      <div class="editor-card fade-in">
+        <div class="editor-image"><img src="https://picsum.photos/seed/olympic-bag/400/300" alt="کیف ورزشی چرم Premium" loading="lazy"></div>
+        <div class="editor-info">
+          <span class="tag">ویژه</span>
+          <h3>کیف ورزشی چرم Premium</h3>
+          <span class="price">۲,۸۰۰,۰۰۰ <small>تومان</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="brands-section section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="label">داستان برندها</span>
+      <h2>برندهایی که <strong>باور</strong> داریم</h2>
+    </div>
+    <div class="brands-grid">
+      <div class="brand-card fade-in">
+        <span class="icon"><svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9S14.5 18.5 12 21c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z"/></svg></span>
+        <h3>Technogym</h3>
+        <p>طراحی ایتالیایی، مهندسی پیشرفته. بیش از ۳۰ سال نوآوری در تناسب اندام.</p>
+      </div>
+      <div class="brand-card fade-in">
+        <span class="icon"><svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9S14.5 18.5 12 21c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z"/></svg></span>
+        <h3>Rogue Fitness</h3>
+        <p>استحکام آمریکایی. تجهیزات حرفه‌ای برای کراس‌فیت و وزنه‌برداری.</p>
+      </div>
+      <div class="brand-card fade-in">
+        <span class="icon"><svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9S14.5 18.5 12 21c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z"/></svg></span>
+        <h3>Eleiko</h3>
+        <p>دقت سوئدی. هالترها و وزنه‌های رسمی المپیک با استاندارد جهانی.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials-section section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="label">نظرات مشتریان</span>
+      <h2>آنچه <strong>می‌گویند</strong></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+        <p>کیفیت ساخت محصولات المپیک شاپ در سطح دیگری است. هر جزئیاتی حس می‌شود. تجربه خرید فوق‌العاده‌ای بود.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">ش.م</div>
+          <div class="author-info">
+            <h4>شایان محمدی</h4>
+            <p>تهران</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+        <p>خدمات مشاوره قبل از خرید بی‌نظیر بود. دقیقاً بهترین گزینه رو بر اساس نیازم معرفی کردن.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">ر.ن</div>
+          <div class="author-info">
+            <h4>ریحان نوری</h4>
+            <p>شیراز</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+        <p>طراحی مینیمال و کیفیت بالا دقیقاً همون چیزی بود که دنبالش بودم. ارزش هر ریالش رو داره.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">د.ک</div>
+          <div class="author-info">
+            <h4>دانیال کرمی</h4>
+            <p>اصفهان</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-content fade-in">
+      <h2>عضو خبرنامه شوید</h2>
+      <p>از جدیدترین محصولات و پیشنهادات ویژه مطلع شوید</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault();this.querySelector('button').textContent='عضو شدید'">
+        <input type="email" placeholder="ایمیل خود را وارد کنید">
+        <button type="submit">عضویت</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="index.html" class="logo" style="margin-bottom:15px">
+          <span class="logo-accent">المپیک</span> شاپ
+        </a>
+        <p>مجموعه‌ای دقت‌شده از بهترین تجهیزات ورزشی جهان. برای کسانی که کیفیت را ترجیح می‌دهند.</p>
+      </div>
+      <div>
+        <h4>دسترسی</h4>
+        <ul class="footer-links">
+          <li><a href="pages/shop.html">فروشگاه</a></li>
+          <li><a href="pages/categories.html">دسته‌بندی‌ها</a></li>
+          <li><a href="pages/about.html">درباره ما</a></li>
+          <li><a href="pages/contact.html">تماس</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>خدمات</h4>
+        <ul class="footer-links">
+          <li><a href="#">مشاوره رایگان</a></li>
+          <li><a href="#">ارسال ویژه</a></li>
+          <li><a href="#">گارانتی اصالت</a></li>
+          <li><a href="#">بازگشت ۱۴ روزه</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ارتباط</h4>
+        <ul class="footer-links">
+          <li>۰۲۱-۹۸۷۶۵۴۳</li>
+          <li>hello@olympicshop.ir</li>
+          <li>تهران، خیابان نوبنیاد</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© ۱۴۰۵ المپیک شاپ. تمامی حقوق محفوظ است.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../shared/js/main.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

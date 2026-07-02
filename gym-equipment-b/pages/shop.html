@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فروشگاه | المپیک شاپ</title>
+  <link rel="stylesheet" href="../../shared/css/base.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <a href="../index.html" class="logo">
+      <span class="logo-accent">المپیک</span> شاپ
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../index.html">خانه</a>
+      <a href="shop.html" class="active">فروشگاه</a>
+      <a href="categories.html">دسته‌بندی</a>
+      <a href="about.html">درباره ما</a>
+      <a href="contact.html">تماس</a>
+    </nav>
+    <div class="header-actions">
+      <div class="cart-icon" id="cartIcon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span class="cart-count" id="cartCount">۰</span>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="container">
+    <h1><strong>فروشگاه</strong></h1>
+    <div class="breadcrumb">
+      <a href="../index.html">خانه</a>
+      <span>/</span>
+      <span>فروشگاه</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="shop-layout">
+    <aside class="sidebar">
+      <div class="filter-group">
+        <h3>دسته‌بندی</h3>
+        <label><input type="checkbox" value="aerobic" onchange="filterProducts()"> هوازی</label>
+        <label><input type="checkbox" value="strength" onchange="filterProducts()"> قدرتی</label>
+        <label><input type="checkbox" value="functional" onchange="filterProducts()"> عملکردی</label>
+        <label><input type="checkbox" value="recovery" onchange="filterProducts()"> بازیابی</label>
+        <label><input type="checkbox" value="accessory" onchange="filterProducts()"> لوازم جانبی</label>
+      </div>
+      <div class="filter-group">
+        <h3>برند</h3>
+        <label><input type="checkbox" value="technogym" onchange="filterProducts()"> Technogym</label>
+        <label><input type="checkbox" value="rogue" onchange="filterProducts()"> Rogue</label>
+        <label><input type="checkbox" value="eleiko" onchange="filterProducts()"> Eleiko</label>
+        <label><input type="checkbox" value="life-fitness" onchange="filterProducts()"> Life Fitness</label>
+      </div>
+      <div class="filter-group">
+        <h3>محدوده قیمت</h3>
+        <div class="price-range">
+          <input type="text" placeholder="از" id="priceMin">
+          <span>—</span>
+          <input type="text" placeholder="تا" id="priceMax">
+        </div>
+      </div>
+      <button class="btn-solid" style="width:100%;margin-top:10px" onclick="filterProducts()">اعمال فیلتر</button>
+    </aside>
+
+    <main>
+      <div class="shop-header">
+        <h2>تمام <strong>محصولات</strong></h2>
+        <select class="sort-select" onchange="sortProducts(this.value)">
+          <option value="default">مرتب‌سازی</option>
+          <option value="price-low">ارزان‌ترین</option>
+          <option value="price-high">گران‌ترین</option>
+          <option value="newest">جدیدترین</option>
+        </select>
+      </div>
+      <div class="products-grid" id="productsGrid">
+        <div class="product-card" data-category="aerobic" data-price="32000000" data-brand="technogym">
+          <div class="product-img"><img src="https://picsum.photos/seed/olympic-treadmill/400/300" alt="تردمیل هوشمند SmartRun X1" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">هوازی</span>
+            <h3>تردمیل هوشمند SmartRun X1</h3>
+            <div class="product-price">
+              <span class="price">۳۲,۰۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="strength" data-price="12800000" data-brand="rogue">
+          <div class="product-img"><img src="https://picsum.photos/seed/olympic-dumbbell/400/300" alt="ست دمبل کروم Elite Set" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">قدرتی</span>
+            <h3>ست دمبل کروم Elite Set</h3>
+            <div class="product-price">
+              <span class="price">۱۲,۸۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="aerobic" data-price="18500000" data-brand="technogym">
+          <div class="product-img"><img src="https://picsum.photos/seed/olympic-bike/400/300" alt="دوچرخه اسپینینگ VeloPro" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">هوازی</span>
+            <h3>دوچرخه اسپینینگ VeloPro</h3>
+            <div class="product-price">
+              <span class="price">۱۸,۵۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="functional" data-price="22000000" data-brand="rogue">
+          <div class="product-img"><img src="https://picsum.photos/seed/olympic-rack/400/300" alt="ریک کراس‌فیت ProFrame" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">عملکردی</span>
+            <h3>ریک کراس‌فیت ProFrame</h3>
+            <div class="product-price">
+              <span class="price">۲۲,۰۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="recovery" data-price="3200000" data-brand="eleiko">
+          <div class="product-img"><img src="https://picsum.photos/seed/olympic-foamroller/400/300" alt="فوم رولر سنگی ColdStone" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">بازیابی</span>
+            <h3>فوم رولر سنگی ColdStone</h3>
+            <div class="product-price">
+              <span class="price">۳,۲۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="strength" data-price="8900000" data-brand="rogue">
+          <div class="product-img"><img src="https://picsum.photos/seed/olympic-bench/400/300" alt="نیمکت تنظیمی MasterBench" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">قدرتی</span>
+            <h3>نیمکت تنظیمی MasterBench</h3>
+            <div class="product-price">
+              <span class="price">۸,۹۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="accessory" data-price="4500000" data-brand="technogym">
+          <div class="product-img"><img src="https://picsum.photos/seed/olympic-massager/400/300" alt="ماساژور بافت عمیق Pulse" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">لوازم جانبی</span>
+            <h3>ماساژور بافت عمیق Pulse</h3>
+            <div class="product-price">
+              <span class="price">۴,۵۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="accessory" data-price="890000" data-brand="rogue">
+          <div class="product-img"><img src="https://picsum.photos/seed/olympic-band/400/300" alt="کش مقاومتی Elite Band" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">لوازم جانبی</span>
+            <h3>کش مقاومتی Elite Band</h3>
+            <div class="product-price">
+              <span class="price">۸۹۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="functional" data-price="15000000" data-brand="eleiko">
+          <div class="product-img"><img src="https://picsum.photos/seed/olympic-barbell/400/300" alt="هالتر المپیک Eleiko IWF" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">عملکردی</span>
+            <h3>هالتر المپیک Eleiko IWF</h3>
+            <div class="product-price">
+              <span class="price">۱۵,۰۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="accessory" data-price="6200000" data-brand="technogym">
+          <div class="product-img"><img src="https://picsum.photos/seed/olympic-watch/400/300" alt="ساعت هوشمند ورزشی FitPulse" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">لوازم جانبی</span>
+            <h3>ساعت هوشمند ورزشی FitPulse</h3>
+            <div class="product-price">
+              <span class="price">۶,۲۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="recovery" data-price="2800000" data-brand="rogue">
+          <div class="product-img"><img src="https://picsum.photos/seed/olympic-massageball/400/300" alt="توپ ماساژ فشاری ReflexBall" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">بازیابی</span>
+            <h3>توپ ماساژ فشاری ReflexBall</h3>
+            <div class="product-price">
+              <span class="price">۲,۸۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="accessory" data-price="2800000" data-brand="eleiko">
+          <div class="product-img"><img src="https://picsum.photos/seed/olympic-bag/400/300" alt="کیف ورزشی چرم Premium" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">لوازم جانبی</span>
+            <h3>کیف ورزشی چرم Premium</h3>
+            <div class="product-price">
+              <span class="price">۲,۸۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="../index.html" class="logo" style="margin-bottom:15px">
+          <span class="logo-accent">المپیک</span> شاپ
+        </a>
+        <p>مجموعه‌ای دقت‌شده از بهترین تجهیزات ورزشی جهان.</p>
+      </div>
+      <div>
+        <h4>دسترسی</h4>
+        <ul class="footer-links">
+          <li><a href="shop.html">فروشگاه</a></li>
+          <li><a href="categories.html">دسته‌بندی‌ها</a></li>
+          <li><a href="about.html">درباره ما</a></li>
+          <li><a href="contact.html">تماس</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>خدمات</h4>
+        <ul class="footer-links">
+          <li><a href="#">مشاوره رایگان</a></li>
+          <li><a href="#">ارسال ویژه</a></li>
+          <li><a href="#">گارانتی اصالت</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ارتباط</h4>
+        <ul class="footer-links">
+          <li>۰۲۱-۹۸۷۶۵۴۳</li>
+          <li>hello@olympicshop.ir</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© ۱۴۰۵ المپیک شاپ. تمامی حقوق محفوظ است.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../../shared/js/main.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

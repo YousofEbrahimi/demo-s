@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تماس | لول آپ</title>
+  <link rel="stylesheet" href="../../shared/css/base.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../index.html" class="logo">لول<span>آپ</span></a>
+      <nav class="nav">
+        <a href="../index.html">خانه</a>
+        <a href="rooms.html">اتاق‌ها</a>
+        <a href="menu.html">منو</a>
+        <a href="booking.html">رزرو</a>
+        <a href="about.html">درباره ما</a>
+        <a href="contact.html">تماس</a>
+      </nav>
+      <button class="mobile-toggle" aria-label="منو">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top: 140px;">
+    <div class="container">
+      <h1 class="section-title" style="font-size: 2.5rem;">تماس با ما</h1>
+      <p class="text-center mb-3" style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 40px;">هر سوالی داری، خوشحال می‌شیم کمکت کنیم</p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+        <div>
+          <div class="contact-info-box animate-on-scroll">
+            <h4><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg> آدرس</h4>
+            <p>تهران، خیابان آزادی، نبش کوچه گلستان، پلاک ۱۲۳</p>
+          </div>
+          <div class="contact-info-box animate-on-scroll">
+            <h4><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg> تلفن</h4>
+            <p>۰۲۱-۸۷۶۵۴۳۲۱</p>
+            <p style="margin-top: 4px;">۰۹۱۲-۹۸۷۶۵۴۳</p>
+          </div>
+          <div class="contact-info-box animate-on-scroll">
+            <h4><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg> ایمیل</h4>
+            <p>info@levelup.ir</p>
+            <p style="margin-top: 4px;">support@levelup.ir</p>
+          </div>
+          <div class="contact-info-box animate-on-scroll">
+            <h4><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/></svg> ساعات کاری</h4>
+            <p>شنبه تا پنجشنبه: ۱۰ صبح تا ۱۲ شب</p>
+            <p style="margin-top: 4px;">جمعه‌ها: ۱۲ ظهر تا ۲ صبح</p>
+          </div>
+          <div class="contact-info-box animate-on-scroll">
+            <h4><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.4" stroke-linecap="round"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6" stroke-linecap="round"/></svg> شبکه‌های اجتماعی</h4>
+            <p>اینستاگرام: @levelup_ir</p>
+            <p style="margin-top: 4px;">تلگرام: @levelup_ir</p>
+          </div>
+        </div>
+
+        <div class="room-card animate-on-scroll">
+          <h3 style="color: var(--accent); margin-bottom: 20px;">پیام بگذارید</h3>
+          <form id="contact-form">
+            <div class="form-group">
+              <label>نام و نام خانوادگی</label>
+              <input type="text" placeholder="نام کامل خود را وارد کنید" required>
+            </div>
+            <div class="form-group">
+              <label>ایمیل</label>
+              <input type="email" placeholder="example@email.com" required>
+            </div>
+            <div class="form-group">
+              <label>موضوع</label>
+              <select required>
+                <option value="">انتخاب کنید</option>
+                <option value="reservation">رزرو اتاق</option>
+                <option value="menu">سوال درباره منو</option>
+                <option value="pricing">سوال درباره قیمت</option>
+                <option value="complaint">شکایت</option>
+                <option value="suggestion">پیشنهاد</option>
+                <option value="other">سایر</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>پیام شما</label>
+              <textarea rows="5" placeholder="پیام خود را اینجا بنویسید..." required></textarea>
+            </div>
+            <button type="submit" class="btn-green" style="width: 100%;">ارسال پیام</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner animate-on-scroll">
+        <h2>آماده بازی هستی؟</h2>
+        <p>اتاقت رو رزرو کن و وارد بازی شو</p>
+        <a href="booking.html" class="btn-green">رزرو اتاق</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="logo">لول<span>آپ</span></div>
+          <p>کافه گیمینگ لول آپ با فضایی تمیز و حرفه‌ای، بهترین تجربه بازی را برای شما فراهم می‌کند.</p>
+        </div>
+        <div>
+          <h4>لینک‌ها</h4>
+          <ul>
+            <li><a href="rooms.html">اتاق‌ها</a></li>
+            <li><a href="menu.html">منو</a></li>
+            <li><a href="booking.html">رزرو</a></li>
+            <li><a href="about.html">درباره ما</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>ساعات کاری</h4>
+          <ul>
+            <li><a href="#">شنبه تا پنجشنبه</a></li>
+            <li><a href="#">۱۰ صبح تا ۱۲ شب</a></li>
+            <li><a href="#">جمعه‌ها</a></li>
+            <li><a href="#">۱۲ ظهر تا ۲ صبح</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>تماس</h4>
+          <ul>
+            <li><a href="#">۰۲۱-۸۷۶۵۴۳۲۱</a></li>
+            <li><a href="#">info@levelup.ir</a></li>
+            <li><a href="#">تهران، خیابان آزادی</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© ۱۴۰۵ لول آپ. تمامی حقوق محفوظ است.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../shared/js/main.js"></script>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('پیام شما با موفقیت ارسال شد. به زودی با شما تماس خواهیم گرفت.');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

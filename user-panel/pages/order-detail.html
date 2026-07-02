@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل کاربر - جزئیات سفارش</title>
+  <link rel="stylesheet" href="../../shared/css/base.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="navbar-logo">
+      <div class="logo-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l-1 12H6L5 8z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 8V6a3 3 0 016 0v2"/></svg></div>
+      <span>فروشگاه ما</span>
+    </a>
+    <button class="navbar-mobile-toggle" id="mobileToggle" aria-label="باز و بسته کردن منو"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div class="navbar-nav" id="navMenu">
+      <a href="../index.html">خانه</a>
+      <a href="orders.html" class="active">سفارشات من</a>
+      <a href="favorites.html">علاقه‌مندی‌ها</a>
+      <a href="profile.html">پروفایل</a>
+    </div>
+    <div class="navbar-left">
+      <a href="profile.html" class="navbar-avatar"><img src="https://api.dicebear.com/7.x/initials/svg?seed=Ali%20Rezaei&backgroundColor=16A34A" alt="پروفایل علی رضایی" loading="lazy"></a>
+    </div>
+  </div>
+</nav>
+
+<div class="content-wrapper">
+  <div style="margin-bottom:16px;">
+    <a href="orders.html" style="display:inline-flex;align-items:center;gap:6px;color:var(--primary);font-size:0.9rem;">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      بازگشت به سفارشات
+    </a>
+  </div>
+
+  <div class="order-detail-header">
+    <div class="order-detail-info">
+      <div class="order-detail-id">سفارش #۱۲۳۴۵</div>
+      <div class="order-detail-date">تاریخ ثبت: ۱۴۰۵/۰۴/۰۱ ساعت ۱۴:۳۰</div>
+    </div>
+    <div class="order-detail-status">
+      <span class="badge badge-warning" style="font-size:0.85rem;padding:6px 14px;">در حال پردازش</span>
+    </div>
+  </div>
+
+  <div class="grid-sidebar">
+    <div>
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-header">
+          <h3 class="card-title">وضعیت سفارش</h3>
+        </div>
+        <div class="card-body">
+          <div class="timeline">
+            <div class="timeline-item completed">
+              <div class="timeline-dot"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <div class="timeline-content">
+                <div class="timeline-title">سفارش ثبت شد</div>
+                <div class="timeline-desc">سفارش شما با موفقیت ثبت شد</div>
+                <div class="timeline-time">۱۴۰۵/۰۴/۰۱ - ۱۴:۳۰</div>
+              </div>
+            </div>
+            <div class="timeline-item completed">
+              <div class="timeline-dot"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <div class="timeline-content">
+                <div class="timeline-title">پرداخت تایید شد</div>
+                <div class="timeline-desc">پرداخت شما با موفقیت انجام شد</div>
+                <div class="timeline-time">۱۴۰۵/۰۴/۰۱ - ۱۴:۳۲</div>
+              </div>
+            </div>
+            <div class="timeline-item active">
+              <div class="timeline-dot"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M4 9a8 8 0 0114-3M20 15a8 8 0 01-14 3"/></svg></div>
+              <div class="timeline-content">
+                <div class="timeline-title">در حال آماده‌سازی</div>
+                <div class="timeline-desc">سفارش شما در حال آماده‌سازی است</div>
+                <div class="timeline-time">در حال انجام</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">۴</div>
+              <div class="timeline-content">
+                <div class="timeline-title">ارسال سفارش</div>
+                <div class="timeline-desc">سفارش شما ارسال خواهد شد</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">۵</div>
+              <div class="timeline-content">
+                <div class="timeline-title">تحویل به مشتری</div>
+                <div class="timeline-desc">سفارش به شما تحویل داده خواهد شد</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">آیتم‌های سفارش</h3>
+        </div>
+        <div class="card-body">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>محصول</th>
+                  <th>تعداد</th>
+                  <th>قیمت واحد</th>
+                  <th>جمع</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <img src="https://picsum.photos/seed/galaxy-s24/100/100" alt="گوشی Galaxy S24" loading="lazy" style="width:40px;height:40px;border-radius:8px;object-fit:cover;">
+                      <div>
+                        <div style="font-weight:600;font-size:0.9rem;">گوشی Galaxy S24</div>
+                        <div style="font-size:0.8rem;color:var(--text-muted);">رنگ: مشکی</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>۱</td>
+                  <td>۳۵,۰۰۰,۰۰۰ تومان</td>
+                  <td style="font-weight:600;">۳۵,۰۰۰,۰۰۰ تومان</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <img src="https://picsum.photos/seed/phone-case/100/100" alt="کاور گوشی" loading="lazy" style="width:40px;height:40px;border-radius:8px;object-fit:cover;">
+                      <div>
+                        <div style="font-weight:600;font-size:0.9rem;">کاور گوشی</div>
+                        <div style="font-size:0.8rem;color:var(--text-muted);">مدل: سیلیکونی</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>۱</td>
+                  <td>۱,۵۰۰,۰۰۰ تومان</td>
+                  <td style="font-weight:600;">۱,۵۰۰,۰۰۰ تومان</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-header">
+          <h3 class="card-title">خلاصه سفارش</h3>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:0.9rem;">
+            <span style="color:var(--text-secondary);">جمع کل</span>
+            <span>۳۶,۵۰۰,۰۰۰ تومان</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:0.9rem;">
+            <span style="color:var(--text-secondary);">هزینه ارسال</span>
+            <span>رایگان</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:0.9rem;">
+            <span style="color:var(--text-secondary);">تخفیف</span>
+            <span style="color:var(--danger);">- ۰ تومان</span>
+          </div>
+          <div style="border-top:1px solid var(--border);margin-top:8px;padding-top:12px;display:flex;justify-content:space-between;font-weight:700;font-size:1.05rem;">
+            <span>مبلغ قابل پرداخت</span>
+            <span style="color:var(--primary);">۳۶,۵۰۰,۰۰۰ تومان</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-header">
+          <h3 class="card-title">آدرس ارسال</h3>
+        </div>
+        <div class="card-body">
+          <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.8;">
+            علی رضایی<br>
+            تهران، خیابان ولیعصر، نبش کوچه گل، پلاک ۴۵، طبقه ۳<br>
+            کدپستی: ۱۲۳۴۵۶۷۸۹۰<br>
+            تلفن: ۰۹۱۲۱۲۳۴۵۶۷
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">روش پرداخت</h3>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:40px;height:40px;background:var(--primary-bg);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--primary);">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:600;font-size:0.9rem;">کارت بانکی</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);">**** **** **** ۱۲۳۴</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../shared/js/main.js"></script>
+<script>
+document.getElementById('mobileToggle').addEventListener('click', function() {
+  document.getElementById('navMenu').classList.toggle('open');
+});
+</script>
+
+</body>
+</html>

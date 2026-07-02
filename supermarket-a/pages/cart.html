@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سبد خرید | فرش مارکت</title>
+  <link rel="stylesheet" href="../../shared/css/base.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="container">
+        <span>ارسال رایگان برای خریدهای بالای ۵۰۰ هزار تومان</span>
+        <span>پشتیبانی: ۰۲۱-۱۲۳۴۵۶۷۸</span>
+      </div>
+    </div>
+    <div class="header-main">
+      <div class="container">
+        <a href="../index.html" class="logo">
+          <span class="logo-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 21c0-9 7-16 16-16 0 9-7 16-16 16zM5 21c2-4 5-7 9-9"/></svg></span>
+          فرش مارکت
+        </a>
+        <div class="search-bar">
+          <input type="text" placeholder="جستجوی محصولات...">
+          <button><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></button>
+        </div>
+        <div class="header-actions">
+          <a href="cart.html" class="cart-btn">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            سبد خرید
+            <span class="cart-count" id="cartCount">۰</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="container">
+        <ul>
+          <li><a href="../index.html">خانه</a></li>
+          <li><a href="shop.html">فروشگاه</a></li>
+          <li><a href="categories.html">دسته‌بندی‌ها</a></li>
+          <li><a href="about.html">درباره ما</a></li>
+          <li><a href="contact.html">تماس با ما</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="cart-page">
+      <div class="section-title">
+        <h2>سبد خرید شما</h2>
+      </div>
+      <div class="cart-layout">
+        <div class="cart-items" id="cartItems">
+          <div class="empty-state" id="emptyCart">
+            <div class="icon"><svg width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div>
+            <h3>سبد خرید شما خالی است</h3>
+            <p>محصولات مورد نظر خود را اضافه کنید</p>
+            <a href="shop.html">رفتن به فروشگاه</a>
+          </div>
+        </div>
+        <div class="cart-summary" id="cartSummary" style="display:none;">
+          <h3>خلاصه سفارش</h3>
+          <div class="summary-row">
+            <span>جمع کل</span>
+            <span id="subtotal">۰ تومان</span>
+          </div>
+          <div class="summary-row">
+            <span>هزینه ارسال</span>
+            <span id="shipping">رایگان</span>
+          </div>
+          <div class="summary-row">
+            <span>تخفیف</span>
+            <span id="discount" style="color:#dc2626;">۰ تومان</span>
+          </div>
+          <div class="summary-row total">
+            <span>مبلغ قابل پرداخت</span>
+            <span id="totalPrice">۰ تومان</span>
+          </div>
+          <div class="coupon-input">
+            <input type="text" id="couponCode" placeholder="کد تخفیف">
+            <button onclick="applyCoupon()">اعمال</button>
+          </div>
+          <a href="checkout.html" class="checkout-btn">تکمیل خرید</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© ۱۴۰۵ فرش مارکت. تمامی حقوق محفوظ است.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../shared/js/main.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    function renderCart() {
+      const cart = getCart();
+      const container = document.getElementById('cartItems');
+      const summary = document.getElementById('cartSummary');
+      const empty = document.getElementById('emptyCart');
+
+      if (cart.length === 0) {
+        empty.style.display = 'block';
+        summary.style.display = 'none';
+        container.innerHTML = '';
+        container.appendChild(empty);
+        return;
+      }
+
+      empty.style.display = 'none';
+      summary.style.display = 'block';
+
+      let html = '';
+      let subtotal = 0;
+
+      cart.forEach(item => {
+        const product = getProductById(item.id);
+        if (!product) return;
+        const itemTotal = product.price * item.qty;
+        subtotal += itemTotal;
+        html += `
+          <div class="cart-item">
+            <div class="cart-item-image">${productImg(product)}</div>
+            <div class="cart-item-info">
+              <h3>${product.name}</h3>
+              <span class="item-price">${formatPrice(product.price)}</span>
+            </div>
+            <div class="quantity-control">
+              <button onclick="changeQty(${product.id}, 1)">+</button>
+              <span>${toPersianNum(item.qty)}</span>
+              <button onclick="changeQty(${product.id}, -1)">-</button>
+            </div>
+            <div class="cart-item-total">${formatPrice(itemTotal)}</div>
+            <button class="remove-item" onclick="removeItem(${product.id})"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      document.getElementById('subtotal').textContent = formatPrice(subtotal);
+      document.getElementById('totalPrice').textContent = formatPrice(subtotal);
+      document.getElementById('shipping').textContent = subtotal >= 500000 ? 'رایگان' : formatPrice(30000);
+      if (subtotal < 500000) {
+        document.getElementById('totalPrice').textContent = formatPrice(subtotal + 30000);
+      }
+    }
+
+    function changeQty(id, delta) {
+      updateQuantity(id, delta);
+      renderCart();
+    }
+
+    function removeItem(id) {
+      removeFromCart(id);
+      renderCart();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('couponCode').value.trim();
+      if (code === 'FIRSTBUY') {
+        document.getElementById('discount').textContent = '۲۰٪ اعمال شد';
+        alert('کد تخفیف با موفقیت اعمال شد!');
+      } else if (code) {
+        alert('کد تخفیف نامعتبر است');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', renderCart);
+  </script>
+</body>
+</html>

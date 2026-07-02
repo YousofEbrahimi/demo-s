@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فروشگاه | آنلاین مارکت</title>
+  <link rel="stylesheet" href="../../shared/css/base.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-top-bar">
+      <div class="container">
+        <a href="#">تحویل سریع در تهران</a>
+        <a href="#">پشتیبانی: ۰۲۱-۸۷۶۵۴۳۲۱</a>
+      </div>
+    </div>
+    <div class="header-main">
+      <div class="container">
+        <a href="../index.html" class="logo">
+          <span class="logo-mark">O</span>
+          آنلاین مارکت
+        </a>
+        <div class="search-wrapper">
+          <input type="text" id="searchInput" placeholder="جستجوی محصولات، برندها و دسته‌بندی‌ها...">
+          <button class="search-btn" onclick="renderShop()">🔍</button>
+        </div>
+        <div class="header-actions">
+          <button class="header-action-btn" onclick="location.href='cart.html'">
+            <span class="icon">🛒</span>
+            <span>سبد خرید</span>
+            <span class="cart-badge" id="cartCount">۰</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="nav-bar">
+      <div class="container">
+        <ul>
+          <li><a href="../index.html">خانه</a></li>
+          <li><a href="shop.html" class="active">فروشگاه</a></li>
+          <li><a href="categories.html">دسته‌بندی‌ها</a></li>
+          <li><a href="about.html">درباره ما</a></li>
+          <li><a href="contact.html">تماس با ما</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="shop-layout">
+      <aside class="filter-sidebar">
+        <h3>فیلتر دسته‌بندی</h3>
+        <div id="catFilter">
+          <label class="filter-option active"><input type="radio" name="cat" value="all" checked> همه محصولات</label>
+          <label class="filter-option"><input type="radio" name="cat" value="میوه و سبزی"> 🍎 میوه و سبزی</label>
+          <label class="filter-option"><input type="radio" name="cat" value="گوشت و مرغ"> 🥩 گوشت و مرغ</label>
+          <label class="filter-option"><input type="radio" name="cat" value="لبنیات"> 🧀 لبنیات</label>
+          <label class="filter-option"><input type="radio" name="cat" value="نان و شیرینی"> 🍞 نان و شیرینی</label>
+          <label class="filter-option"><input type="radio" name="cat" value="نوشیدنی"> 🥤 نوشیدنی</label>
+          <label class="filter-option"><input type="radio" name="cat" value="اسنک و شکلات"> 🍫 اسنک و شکلات</label>
+          <label class="filter-option"><input type="radio" name="cat" value="خانه"> 🏠 خانه</label>
+        </div>
+        <div class="filter-divider"></div>
+        <h3>محدوده قیمت</h3>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <input type="number" id="minPrice" placeholder="از" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:var(--font);font-size:0.85rem;">
+          <input type="number" id="maxPrice" placeholder="تا" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:var(--font);font-size:0.85rem;">
+        </div>
+      </aside>
+      <main>
+        <div class="sort-bar">
+          <span class="product-count" id="productCount">۱۶ محصول</span>
+          <select id="sortSelect">
+            <option value="default">مرتب‌سازی پیش‌فرض</option>
+            <option value="cheap">ارزان‌ترین</option>
+            <option value="expensive">گران‌ترین</option>
+            <option value="name">نام</option>
+          </select>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© ۱۴۰۵ آنلاین مارکت. تمامی حقوق محفوظ است.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../shared/js/main.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    let curCat = 'all', curSort = 'default';
+
+    function getFiltered() {
+      let list = [...PRODUCTS];
+      const q = document.getElementById('searchInput')?.value?.trim() || '';
+      if (q) list = list.filter(p => p.name.includes(q) || p.category.includes(q));
+      if (curCat !== 'all') list = list.filter(p => p.category === curCat);
+      const mn = parseInt(document.getElementById('minPrice')?.value) || 0;
+      const mx = parseInt(document.getElementById('maxPrice')?.value) || Infinity;
+      list = list.filter(p => p.price >= mn && p.price <= mx);
+      if (curSort === 'cheap') list.sort((a, b) => a.price - b.price);
+      else if (curSort === 'expensive') list.sort((a, b) => b.price - a.price);
+      else if (curSort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'fa'));
+      return list;
+    }
+
+    function renderShop() {
+      const grid = document.getElementById('productGrid');
+      const cnt = document.getElementById('productCount');
+      const items = getFiltered();
+      if (grid) grid.innerHTML = items.map(renderProductCard).join('');
+      if (cnt) cnt.textContent = toPersianNum(items.length) + ' محصول';
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const sp = new URLSearchParams(window.location.search);
+      const sq = sp.get('search');
+      if (sq) document.getElementById('searchInput').value = sq;
+
+      document.querySelectorAll('#catFilter .filter-option').forEach(opt => {
+        opt.addEventListener('click', function() {
+          document.querySelectorAll('#catFilter .filter-option').forEach(o => o.classList.remove('active'));
+          this.classList.add('active');
+          curCat = this.querySelector('input').value;
+          renderShop();
+        });
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', function() {
+        curSort = this.value;
+        renderShop();
+      });
+
+      document.getElementById('minPrice').addEventListener('input', renderShop);
+      document.getElementById('maxPrice').addEventListener('input', renderShop);
+      document.getElementById('searchInput').addEventListener('keyup', function(e) {
+        if (e.key === 'Enter') renderShop();
+      });
+
+      renderShop();
+    });
+  </script>
+</body>
+</html>

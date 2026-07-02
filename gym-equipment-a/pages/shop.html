@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فروشگاه | پاور فیتنس</title>
+  <link rel="stylesheet" href="../../shared/css/base.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <a href="../index.html" class="logo">
+      <span class="logo-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10M7 5v14M17 5v14M20 7v10M7 12h10"/></svg></span>
+      پاور فیتنس
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../index.html">خانه</a>
+      <a href="shop.html" class="active">فروشگاه</a>
+      <a href="categories.html">دسته‌بندی</a>
+      <a href="about.html">درباره ما</a>
+      <a href="contact.html">تماس</a>
+    </nav>
+    <div class="header-actions">
+      <div class="cart-icon" id="cartIcon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span class="cart-count" id="cartCount">۰</span>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>فروشگاه</h1>
+    <div class="breadcrumb">
+      <a href="../index.html">خانه</a>
+      <span>/</span>
+      <span>فروشگاه</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="shop-layout">
+    <aside class="sidebar">
+      <div class="filter-group">
+        <h3>دسته‌بندی</h3>
+        <label><input type="checkbox" value="aerobic" onchange="filterProducts()"> هوازی</label>
+        <label><input type="checkbox" value="strength" onchange="filterProducts()"> قدرتی</label>
+        <label><input type="checkbox" value="functional" onchange="filterProducts()"> عملکردی</label>
+        <label><input type="checkbox" value="recovery" onchange="filterProducts()"> بازیابی</label>
+        <label><input type="checkbox" value="accessory" onchange="filterProducts()"> لوازم جانبی</label>
+      </div>
+      <div class="filter-group">
+        <h3>برند</h3>
+        <label><input type="checkbox" value="technogym" onchange="filterProducts()"> Technogym</label>
+        <label><input type="checkbox" value="life-fitness" onchange="filterProducts()"> Life Fitness</label>
+        <label><input type="checkbox" value="rogue" onchange="filterProducts()"> Rogue</label>
+        <label><input type="checkbox" value="powerblock" onchange="filterProducts()"> PowerBlock</label>
+      </div>
+      <div class="filter-group">
+        <h3>محدوده قیمت</h3>
+        <div class="price-range">
+          <input type="text" placeholder="از" id="priceMin">
+          <span>—</span>
+          <input type="text" placeholder="تا" id="priceMax">
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="filterProducts()">اعمال فیلتر</button>
+    </aside>
+
+    <main>
+      <div class="shop-header">
+        <h2>تمام محصولات <span style="color:var(--primary)">(۱۲)</span></h2>
+        <select class="sort-select" onchange="sortProducts(this.value)">
+          <option value="default">مرتب‌سازی</option>
+          <option value="price-low">ارزان‌ترین</option>
+          <option value="price-high">گران‌ترین</option>
+          <option value="newest">جدیدترین</option>
+        </select>
+      </div>
+      <div class="products-grid" id="productsGrid">
+        <div class="product-card" data-category="aerobic" data-price="25000000" data-brand="technogym">
+          <span class="product-badge">پرفروش</span>
+          <div class="product-img"><img src="https://images.unsplash.com/photo-1552821524-6362d424d2f9?w=400&h=300&fit=crop&q=80" alt="تردمیل حرفه‌ای TF-500" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">هوازی</span>
+            <h3>تردمیل حرفه‌ای TF-500</h3>
+            <div class="product-price">
+              <span class="price">۲۵,۰۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="strength" data-price="8500000" data-brand="powerblock">
+          <span class="product-badge">جدید</span>
+          <div class="product-img"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=300&fit=crop&q=80" alt="دمبل آهنی ۲ تا ۳۰ کیلو" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">قدرتی</span>
+            <h3>دمبل آهنی ۲ تا ۳۰ کیلو</h3>
+            <div class="product-price">
+              <span class="price">۸,۵۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="functional" data-price="15000000" data-brand="rogue">
+          <div class="product-img"><img src="https://picsum.photos/seed/gym-crossfit/400/300" alt="کراس‌فیت ریگ" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">عملکردی</span>
+            <h3>کراس‌فیت ریگ</h3>
+            <div class="product-price">
+              <span class="price">۱۵,۰۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="aerobic" data-price="12000000" data-brand="life-fitness">
+          <div class="product-img"><img src="https://picsum.photos/seed/gym-bike/400/300" alt="دوچرخه ثابت اسپین" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">هوازی</span>
+            <h3>دوچرخه ثابت اسپین</h3>
+            <div class="product-price">
+              <span class="price">۱۲,۰۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="strength" data-price="6500000" data-brand="rogue">
+          <div class="product-img"><img src="https://picsum.photos/seed/gym-bench/400/300" alt="نیمکت چندمنظوره" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">قدرتی</span>
+            <h3>نیمکت چندمنظوره</h3>
+            <div class="product-price">
+              <span class="price">۶,۵۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="accessory" data-price="450000" data-brand="powerblock">
+          <span class="product-badge">پیشنهاد ویژه</span>
+          <div class="product-img"><img src="https://picsum.photos/seed/gym-resistance/400/300" alt="کش ورزشی ست ۵ عددی" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">لوازم جانبی</span>
+            <h3>کش ورزشی ست ۵ عددی</h3>
+            <div class="product-price">
+              <span class="price">۴۵۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="strength" data-price="18000000" data-brand="technogym">
+          <div class="product-img"><img src="https://picsum.photos/seed/gym-cable/400/300" alt="کیبل کراس‌اور حرفه‌ای" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">قدرتی</span>
+            <h3>کیبل کراس‌اور حرفه‌ای</h3>
+            <div class="product-price">
+              <span class="price">۱۸,۰۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="aerobic" data-price="9800000" data-brand="life-fitness">
+          <div class="product-img"><img src="https://picsum.photos/seed/gym-rowing/400/300" alt="روئینگ ماشین مگنتی" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">هوازی</span>
+            <h3>روئینگ ماشین مگنتی</h3>
+            <div class="product-price">
+              <span class="price">۹,۸۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="recovery" data-price="2200000" data-brand="technogym">
+          <span class="product-badge">جدید</span>
+          <div class="product-img"><img src="https://picsum.photos/seed/gym-foamroller/400/300" alt="فوم رولر حرفه‌ای" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">بازیابی</span>
+            <h3>فوم رولر حرفه‌ای</h3>
+            <div class="product-price">
+              <span class="price">۲,۲۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="recovery" data-price="3500000" data-brand="powerblock">
+          <div class="product-img"><img src="https://picsum.photos/seed/gym-massager/400/300" alt="ماساژور برقی پرتابل" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">بازیابی</span>
+            <h3>ماساژور برقی پرتابل</h3>
+            <div class="product-price">
+              <span class="price">۳,۵۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="functional" data-price="4800000" data-brand="rogue">
+          <div class="product-img"><img src="https://picsum.photos/seed/gym-medicineball/400/300" alt="توپ مدیسین ۸ کیلو" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">عملکردی</span>
+            <h3>توپ مدیسین ۸ کیلو</h3>
+            <div class="product-price">
+              <span class="price">۴,۸۰۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" data-category="accessory" data-price="780000" data-brand="powerblock">
+          <div class="product-img"><img src="https://picsum.photos/seed/gym-gloves/400/300" alt="دستکش بدنسازی چرم" loading="lazy"></div>
+          <div class="product-info">
+            <span class="product-category">لوازم جانبی</span>
+            <h3>دستکش بدنسازی چرم</h3>
+            <div class="product-price">
+              <span class="price">۷۸۰,۰۰۰ <small>تومان</small></span>
+              <button class="add-cart-btn" onclick="addToCart(this)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="../index.html" class="logo">
+          <span class="logo-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10M7 5v14M17 5v14M20 7v10M7 12h10"/></svg></span>
+          پاور فیتنس
+        </a>
+        <p>بزرگ‌ترین فروشگاه تجهیزات بدنسازی و ورزشی ایران.</p>
+      </div>
+      <div>
+        <h4>دسترسی سریع</h4>
+        <ul class="footer-links">
+          <li><a href="shop.html">فروشگاه</a></li>
+          <li><a href="categories.html">دسته‌بندی‌ها</a></li>
+          <li><a href="about.html">درباره ما</a></li>
+          <li><a href="contact.html">تماس با ما</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>خدمات</h4>
+        <ul class="footer-links">
+          <li><a href="#">گارانتی بازگشت</a></li>
+          <li><a href="#">ارسال رایگان</a></li>
+          <li><a href="#">پرداخت امن</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تماس</h4>
+        <ul class="footer-links">
+          <li>۰۲۱-۱۲۳۴۵۶۷۸</li>
+          <li>info@powerfitness.ir</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© ۱۴۰۵ پاور فیتنس. تمامی حقوق محفوظ است.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../../shared/js/main.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

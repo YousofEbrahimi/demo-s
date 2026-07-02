@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل کاربر - سفارشات من</title>
+  <link rel="stylesheet" href="../../shared/css/base.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="navbar-logo">
+      <div class="logo-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l-1 12H6L5 8z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 8V6a3 3 0 016 0v2"/></svg></div>
+      <span>فروشگاه ما</span>
+    </a>
+    <button class="navbar-mobile-toggle" id="mobileToggle" aria-label="باز و بسته کردن منو"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div class="navbar-nav" id="navMenu">
+      <a href="../index.html">خانه</a>
+      <a href="orders.html" class="active">سفارشات من</a>
+      <a href="favorites.html">علاقه‌مندی‌ها</a>
+      <a href="profile.html">پروفایل</a>
+    </div>
+    <div class="navbar-left">
+      <a href="profile.html" class="navbar-avatar"><img src="https://api.dicebear.com/7.x/initials/svg?seed=Ali%20Rezaei&backgroundColor=16A34A" alt="پروفایل علی رضایی" loading="lazy"></a>
+    </div>
+  </div>
+</nav>
+
+<div class="content-wrapper">
+  <div class="page-header" style="margin-bottom:24px;">
+    <h1 style="font-size:1.5rem;font-weight:700;">سفارشات من</h1>
+    <p style="color:var(--text-secondary);font-size:0.9rem;">مشاهده و پیگیری تمام سفارشات</p>
+  </div>
+
+  <div class="filter-bar" style="display:flex;gap:8px;margin-bottom:20px;">
+    <button class="filter-btn active" data-status="all" style="padding:6px 14px;border:1px solid var(--border);border-radius:20px;background:var(--card-bg);font-size:0.85rem;cursor:pointer;">همه</button>
+    <button class="filter-btn" data-status="pending" style="padding:6px 14px;border:1px solid var(--border);border-radius:20px;background:var(--card-bg);font-size:0.85rem;cursor:pointer;">در انتظار</button>
+    <button class="filter-btn" data-status="processing" style="padding:6px 14px;border:1px solid var(--border);border-radius:20px;background:var(--card-bg);font-size:0.85rem;cursor:pointer;">در حال پردازش</button>
+    <button class="filter-btn" data-status="shipped" style="padding:6px 14px;border:1px solid var(--border);border-radius:20px;background:var(--card-bg);font-size:0.85rem;cursor:pointer;">ارسال شده</button>
+    <button class="filter-btn" data-status="delivered" style="padding:6px 14px;border:1px solid var(--border);border-radius:20px;background:var(--card-bg);font-size:0.85rem;cursor:pointer;">تحویل شده</button>
+  </div>
+
+  <div class="card" id="ordersContainer">
+    <div class="card-body">
+      <div class="order-item" data-status="processing" onclick="window.location='order-detail.html'">
+        <div class="order-info">
+          <div class="order-id">سفارش #۱۲۳۴۵</div>
+          <div class="order-date">۱۴۰۵/۰۴/۰۱ - ۲ آیتم: گوشی Galaxy S24, کاور گوشی</div>
+        </div>
+        <div class="order-amount">۳۶,۵۰۰,۰۰۰ تومان</div>
+        <span class="badge badge-warning">در حال پردازش</span>
+        <div class="order-actions">
+          <a href="order-detail.html" class="btn btn-outline btn-sm" onclick="event.stopPropagation();">جزئیات</a>
+        </div>
+      </div>
+      <div class="order-item" data-status="shipped" onclick="window.location='order-detail.html'">
+        <div class="order-info">
+          <div class="order-id">سفارش #۱۲۳۴۰</div>
+          <div class="order-date">۱۴۰۵/۰۳/۲۸ - ۱ آیتم: پیراهن مردانه کلاسیک</div>
+        </div>
+        <div class="order-amount">۴۵۰,۰۰۰ تومان</div>
+        <span class="badge badge-info">ارسال شده</span>
+        <div class="order-actions">
+          <a href="order-detail.html" class="btn btn-outline btn-sm" onclick="event.stopPropagation();">جزئیات</a>
+        </div>
+      </div>
+      <div class="order-item" data-status="delivered" onclick="window.location='order-detail.html'">
+        <div class="order-info">
+          <div class="order-id">سفارش #۱۲۳۳۵</div>
+          <div class="order-date">۱۴۰۵/۰۳/۲۰ - ۳ آیتم: کفش Nike Air, جوراب, بند کفش</div>
+        </div>
+        <div class="order-amount">۵,۱۰۰,۰۰۰ تومان</div>
+        <span class="badge badge-success">تحویل شده</span>
+        <div class="order-actions">
+          <a href="order-detail.html" class="btn btn-outline btn-sm" onclick="event.stopPropagation();">جزئیات</a>
+        </div>
+      </div>
+      <div class="order-item" data-status="delivered" onclick="window.location='order-detail.html'">
+        <div class="order-info">
+          <div class="order-id">سفارش #۱۲۳۲۰</div>
+          <div class="order-date">۱۴۰۵/۰۳/۱۰ - ۱ آیتم: لپ‌تاپ MacBook Pro</div>
+        </div>
+        <div class="order-amount">۸۵,۰۰۰,۰۰۰ تومان</div>
+        <span class="badge badge-success">تحویل شده</span>
+        <div class="order-actions">
+          <a href="order-detail.html" class="btn btn-outline btn-sm" onclick="event.stopPropagation();">جزئیات</a>
+        </div>
+      </div>
+      <div class="order-item" data-status="pending" onclick="window.location='order-detail.html'">
+        <div class="order-info">
+          <div class="order-id">سفارش #۱۲۳۱۵</div>
+          <div class="order-date">۱۴۰۵/۰۳/۰۵ - ۲ آیتم: کیف چرم, کمربند چرم</div>
+        </div>
+        <div class="order-amount">۲,۸۰۰,۰۰۰ تومان</div>
+        <span class="badge badge-secondary">در انتظار پرداخت</span>
+        <div class="order-actions">
+          <a href="order-detail.html" class="btn btn-outline btn-sm" onclick="event.stopPropagation();">جزئیات</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../shared/js/main.js"></script>
+<script>
+document.getElementById('mobileToggle').addEventListener('click', function() {
+  document.getElementById('navMenu').classList.toggle('open');
+});
+
+const filterBtns = document.querySelectorAll('.filter-btn');
+const orderItems = document.querySelectorAll('.order-item');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', function() {
+    filterBtns.forEach(b => {
+      b.classList.remove('active');
+      b.style.background = 'var(--card-bg)';
+      b.style.color = 'var(--text-secondary)';
+      b.style.borderColor = 'var(--border)';
+    });
+    this.classList.add('active');
+    this.style.background = 'var(--primary)';
+    this.style.color = '#fff';
+    this.style.borderColor = 'var(--primary)';
+
+    const status = this.dataset.status;
+    orderItems.forEach(item => {
+      if (status === 'all' || item.dataset.status === status) {
+        item.style.display = '';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  });
+});
+
+filterBtns.forEach(btn => {
+  if (btn.classList.contains('active')) {
+    btn.style.background = 'var(--primary)';
+    btn.style.color = '#fff';
+    btn.style.borderColor = 'var(--primary)';
+  }
+});
+</script>
+
+</body>
+</html>

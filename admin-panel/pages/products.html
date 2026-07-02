@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل مدیریت - محصولات</title>
+  <link rel="stylesheet" href="../../shared/css/base.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+      <span>پنل مدیریت</span>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="باز و بسته کردن منو"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="../index.html" class="sidebar-nav-item">
+      <span class="nav-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg></span>
+      <span>داشبورد</span>
+    </a>
+    <a href="users.html" class="sidebar-nav-item">
+      <span class="nav-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg></span>
+      <span>کاربران</span>
+    </a>
+    <a href="products.html" class="sidebar-nav-item active">
+      <span class="nav-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg></span>
+      <span>محصولات</span>
+    </a>
+    <a href="orders.html" class="sidebar-nav-item">
+      <span class="nav-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></span>
+      <span>سفارشات</span>
+    </a>
+    <a href="reports.html" class="sidebar-nav-item">
+      <span class="nav-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></span>
+      <span>گزارش‌ها</span>
+    </a>
+    <a href="settings.html" class="sidebar-nav-item">
+      <span class="nav-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg></span>
+      <span>تنظیمات</span>
+    </a>
+  </nav>
+  <div class="sidebar-user">
+    <div class="sidebar-user-avatar"><img src="https://api.dicebear.com/7.x/initials/svg?seed=Ali%20Mohammadi&backgroundColor=1E40AF" alt="علی محمدی" loading="lazy"></div>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name">علی محمدی</div>
+      <div class="sidebar-user-role">مدیر ارشد</div>
+    </div>
+  </div>
+</aside>
+
+<div class="main-content">
+  <header class="topbar">
+    <div class="topbar-right">
+      <div class="topbar-search">
+        <input type="text" placeholder="جستجوی محصول...">
+        <span class="search-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></span>
+      </div>
+    </div>
+    <div class="topbar-left">
+      <button class="topbar-icon-btn" aria-label="اعلان‌ها">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+        <span class="topbar-badge">۳</span>
+      </button>
+      <div class="topbar-avatar"><img src="https://api.dicebear.com/7.x/initials/svg?seed=Ali%20Mohammadi&backgroundColor=1E40AF" alt="علی محمدی" loading="lazy"></div>
+    </div>
+  </header>
+
+  <div class="content">
+    <div class="page-header">
+      <h1 class="page-title">مدیریت محصولات</h1>
+      <p class="page-subtitle">مشاهده و مدیریت تمام محصولات فروشگاه</p>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text" class="form-input" style="max-width: 300px;" placeholder="جستجوی محصول..." id="productSearch">
+      <select class="form-select" style="max-width: 180px;" id="categoryFilter">
+        <option value="all">همه دسته‌ها</option>
+        <option value="electronics">الکترونیکی</option>
+        <option value="clothing">پوشاک</option>
+        <option value="home">خانه و آشپزخانه</option>
+        <option value="sports">ورزشی</option>
+      </select>
+      <button class="btn btn-primary" style="margin-right: auto;" id="addProductBtn">+ محصول جدید</button>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="table-container">
+          <table id="productsTable">
+            <thead>
+              <tr>
+                <th>محصول</th>
+                <th>دسته‌بندی</th>
+                <th>قیمت</th>
+                <th>موجودی</th>
+                <th>فروش</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-category="electronics">
+                <td>
+                  <div class="cell-user">
+                    <img class="product-thumb" src="https://picsum.photos/seed/galaxy-s24/100/100" alt="گوشی هوشمند Galaxy S24" loading="lazy">
+                    <div>
+                      <div class="user-name">گوشی هوشمند Galaxy S24</div>
+                    </div>
+                  </div>
+                </td>
+                <td>الکترونیکی</td>
+                <td>۳۵,۰۰۰,۰۰۰ تومان</td>
+                <td>۱۲۵</td>
+                <td>۸۹</td>
+                <td><span class="badge badge-success">موجود</span></td>
+                <td>
+                  <button class="btn-icon" title="ویرایش"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>
+                  <button class="btn-icon danger" title="حذف"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+                </td>
+              </tr>
+              <tr data-category="clothing">
+                <td>
+                  <div class="cell-user">
+                    <img class="product-thumb" src="https://picsum.photos/seed/classic-shirt/100/100" alt="پیراهن مردانه کلاسیک" loading="lazy">
+                    <div>
+                      <div class="user-name">پیراهن مردانه کلاسیک</div>
+                    </div>
+                  </div>
+                </td>
+                <td>پوشاک</td>
+                <td>۴۵۰,۰۰۰ تومان</td>
+                <td>۲۳۰</td>
+                <td>۱۵۶</td>
+                <td><span class="badge badge-success">موجود</span></td>
+                <td>
+                  <button class="btn-icon" title="ویرایش"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>
+                  <button class="btn-icon danger" title="حذف"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+                </td>
+              </tr>
+              <tr data-category="home">
+                <td>
+                  <div class="cell-user">
+                    <img class="product-thumb" src="https://picsum.photos/seed/cookware-set/100/100" alt="ست قابلمه ۶ پارچه" loading="lazy">
+                    <div>
+                      <div class="user-name">ست قابلمه ۶ پارچه</div>
+                    </div>
+                  </div>
+                </td>
+                <td>خانه و آشپزخانه</td>
+                <td>۲,۸۰۰,۰۰۰ تومان</td>
+                <td>۰</td>
+                <td>۴۲</td>
+                <td><span class="badge badge-danger">ناموجود</span></td>
+                <td>
+                  <button class="btn-icon" title="ویرایش"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>
+                  <button class="btn-icon danger" title="حذف"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+                </td>
+              </tr>
+              <tr data-category="sports">
+                <td>
+                  <div class="cell-user">
+                    <img class="product-thumb" src="https://picsum.photos/seed/nike-air/100/100" alt="کفش ورزشی Nike Air" loading="lazy">
+                    <div>
+                      <div class="user-name">کفش ورزشی Nike Air</div>
+                    </div>
+                  </div>
+                </td>
+                <td>ورزشی</td>
+                <td>۵,۲۰۰,۰۰۰ تومان</td>
+                <td>۴۵</td>
+                <td>۲۸</td>
+                <td><span class="badge badge-success">موجود</span></td>
+                <td>
+                  <button class="btn-icon" title="ویرایش"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>
+                  <button class="btn-icon danger" title="حذف"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+                </td>
+              </tr>
+              <tr data-category="electronics">
+                <td>
+                  <div class="cell-user">
+                    <img class="product-thumb" src="https://picsum.photos/seed/macbook-pro/100/100" alt="لپ‌تاپ MacBook Pro" loading="lazy">
+                    <div>
+                      <div class="user-name">لپ‌تاپ MacBook Pro</div>
+                    </div>
+                  </div>
+                </td>
+                <td>الکترونیکی</td>
+                <td>۸۵,۰۰۰,۰۰۰ تومان</td>
+                <td>۱۲</td>
+                <td>۷</td>
+                <td><span class="badge badge-warning">موجودی کم</span></td>
+                <td>
+                  <button class="btn-icon" title="ویرایش"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>
+                  <button class="btn-icon danger" title="حذف"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+                </td>
+              </tr>
+              <tr data-category="clothing">
+                <td>
+                  <div class="cell-user">
+                    <img class="product-thumb" src="https://picsum.photos/seed/leather-bag/100/100" alt="کیف دستی زنانه چرم" loading="lazy">
+                    <div>
+                      <div class="user-name">کیف دستی زنانه چرم</div>
+                    </div>
+                  </div>
+                </td>
+                <td>پوشاک</td>
+                <td>۱,۵۰۰,۰۰۰ تومان</td>
+                <td>۷۸</td>
+                <td>۳۴</td>
+                <td><span class="badge badge-success">موجود</span></td>
+                <td>
+                  <button class="btn-icon" title="ویرایش"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>
+                  <button class="btn-icon danger" title="حذف"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../shared/js/main.js"></script>
+<script>
+document.getElementById('sidebarToggle').addEventListener('click', function() {
+  document.getElementById('sidebar').classList.toggle('collapsed');
+});
+
+document.getElementById('categoryFilter').addEventListener('change', function() {
+  const value = this.value;
+  const rows = document.querySelectorAll('#productsTable tbody tr');
+  rows.forEach(row => {
+    if (value === 'all' || row.dataset.category === value) {
+      row.style.display = '';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+});
+
+document.getElementById('productSearch').addEventListener('input', function() {
+  const query = this.value.toLowerCase();
+  const rows = document.querySelectorAll('#productsTable tbody tr');
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    row.style.display = text.includes(query) ? '' : 'none';
+  });
+});
+
+document.getElementById('addProductBtn').addEventListener('click', function() {
+  alert('فرم افزودن محصول جدید');
+});
+</script>
+
+</body>
+</html>

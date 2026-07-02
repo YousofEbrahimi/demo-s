@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل کاربر - تاریخچه پرداخت</title>
+  <link rel="stylesheet" href="../../shared/css/base.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="navbar-logo">
+      <div class="logo-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l-1 12H6L5 8z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 8V6a3 3 0 016 0v2"/></svg></div>
+      <span>فروشگاه ما</span>
+    </a>
+    <button class="navbar-mobile-toggle" id="mobileToggle" aria-label="باز و بسته کردن منو"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div class="navbar-nav" id="navMenu">
+      <a href="../index.html">خانه</a>
+      <a href="orders.html">سفارشات من</a>
+      <a href="favorites.html">علاقه‌مندی‌ها</a>
+      <a href="profile.html">پروفایل</a>
+    </div>
+    <div class="navbar-left">
+      <a href="profile.html" class="navbar-avatar"><img src="https://api.dicebear.com/7.x/initials/svg?seed=Ali%20Rezaei&backgroundColor=16A34A" alt="پروفایل علی رضایی" loading="lazy"></a>
+    </div>
+  </div>
+</nav>
+
+<div class="content-wrapper">
+  <div class="page-header" style="margin-bottom:24px;">
+    <h1 style="font-size:1.5rem;font-weight:700;">تاریخچه پرداخت</h1>
+    <p style="color:var(--text-secondary);font-size:0.9rem;">سابقه تمام تراکنش‌های مالی</p>
+  </div>
+
+  <div class="stats-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;">
+    <div class="summary-card">
+      <div class="summary-icon active"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></div>
+      <div>
+        <div class="summary-value">۱۲۸,۰۵۰,۰۰۰</div>
+        <div class="summary-label">مجموع پرداختی (تومان)</div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-icon shipping"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div>
+      <div>
+        <div class="summary-value">۱۵</div>
+        <div class="summary-label">تعداد تراکنش</div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-icon done"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></div>
+      <div>
+        <div class="summary-value">۸,۵۳۷,۰۰۰</div>
+        <div class="summary-label">میانگین پرداخت (تومان)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">لیست تراکنش‌ها</h3>
+    </div>
+    <div class="card-body">
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>شماره تراکنش</th>
+              <th>تاریخ</th>
+              <th>شرح</th>
+              <th>شماره سفارش</th>
+              <th>مبلغ</th>
+              <th>وضعیت</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#T-۸۹۰۱</td>
+              <td>۱۴۰۵/۰۴/۰۱</td>
+              <td>پرداخت آنلاین - کارت بانکی</td>
+              <td><a href="order-detail.html" style="color:var(--primary);">#۱۲۳۴۵</a></td>
+              <td style="font-weight:600;">۳۶,۵۰۰,۰۰۰ تومان</td>
+              <td><span class="badge badge-success">موفق</span></td>
+            </tr>
+            <tr>
+              <td>#T-۸۸۵۰</td>
+              <td>۱۴۰۵/۰۳/۲۸</td>
+              <td>پرداخت آنلاین - کارت بانکی</td>
+              <td><a href="order-detail.html" style="color:var(--primary);">#۱۲۳۴۰</a></td>
+              <td style="font-weight:600;">۴۵۰,۰۰۰ تومان</td>
+              <td><span class="badge badge-success">موفق</span></td>
+            </tr>
+            <tr>
+              <td>#T-۸۸۰۰</td>
+              <td>۱۴۰۵/۰۳/۲۰</td>
+              <td>پرداخت آنلاین - کارت بانکی</td>
+              <td><a href="order-detail.html" style="color:var(--primary);">#۱۲۳۳۵</a></td>
+              <td style="font-weight:600;">۵,۱۰۰,۰۰۰ تومان</td>
+              <td><span class="badge badge-success">موفق</span></td>
+            </tr>
+            <tr>
+              <td>#T-۸۷۵۰</td>
+              <td>۱۴۰۵/۰۳/۱۰</td>
+              <td>پرداخت آنلاین - کارت بانکی</td>
+              <td><a href="order-detail.html" style="color:var(--primary);">#۱۲۳۲۰</a></td>
+              <td style="font-weight:600;">۸۵,۰۰۰,۰۰۰ تومان</td>
+              <td><span class="badge badge-success">موفق</span></td>
+            </tr>
+            <tr>
+              <td>#T-۸۷۰۰</td>
+              <td>۱۴۰۵/۰۳/۰۵</td>
+              <td>پرداخت آنلاین - کارت بانکی</td>
+              <td><a href="order-detail.html" style="color:var(--primary);">#۱۲۳۱۵</a></td>
+              <td style="font-weight:600;">۲,۸۰۰,۰۰۰ تومان</td>
+              <td><span class="badge badge-danger">ناموفق</span></td>
+            </tr>
+            <tr>
+              <td>#T-۸۶۵۰</td>
+              <td>۱۴۰۵/۰۲/۲۵</td>
+              <td>پرداخت آنلاین - کارت بانکی</td>
+              <td><a href="order-detail.html" style="color:var(--primary);">#۱۲۳۱۰</a></td>
+              <td style="font-weight:600;">۱,۲۰۰,۰۰۰ تومان</td>
+              <td><span class="badge badge-success">موفق</span></td>
+            </tr>
+            <tr>
+              <td>#T-۸۶۰۰</td>
+              <td>۱۴۰۵/۰۲/۱۵</td>
+              <td>پرداخت آنلاین - کارت بانکی</td>
+              <td><a href="order-detail.html" style="color:var(--primary);">#۱۲۳۰۵</a></td>
+              <td style="font-weight:600;">۳,۵۰۰,۰۰۰ تومان</td>
+              <td><span class="badge badge-success">موفق</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../shared/js/main.js"></script>
+<script>
+document.getElementById('mobileToggle').addEventListener('click', function() {
+  document.getElementById('navMenu').classList.toggle('open');
+});
+</script>
+
+</body>
+</html>

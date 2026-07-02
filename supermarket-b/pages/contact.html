@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تماس با ما | آنلاین مارکت</title>
+  <link rel="stylesheet" href="../../shared/css/base.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-top-bar">
+      <div class="container">
+        <a href="#">تحویل سریع در تهران</a>
+        <a href="#">پشتیبانی: ۰۲۱-۸۷۶۵۴۳۲۱</a>
+      </div>
+    </div>
+    <div class="header-main">
+      <div class="container">
+        <a href="../index.html" class="logo">
+          <span class="logo-mark">O</span>
+          آنلاین مارکت
+        </a>
+        <div class="search-wrapper">
+          <input type="text" placeholder="جستجوی محصولات، برندها و دسته‌بندی‌ها...">
+          <button class="search-btn">🔍</button>
+        </div>
+        <div class="header-actions">
+          <button class="header-action-btn" onclick="location.href='cart.html'">
+            <span class="icon">🛒</span>
+            <span>سبد خرید</span>
+            <span class="cart-badge" id="cartCount">۰</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="nav-bar">
+      <div class="container">
+        <ul>
+          <li><a href="../index.html">خانه</a></li>
+          <li><a href="shop.html">فروشگاه</a></li>
+          <li><a href="categories.html">دسته‌بندی‌ها</a></li>
+          <li><a href="about.html">درباره ما</a></li>
+          <li><a href="contact.html" class="active">تماس با ما</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="contact-page">
+      <div class="section-header">
+        <h2>تماس با ما</h2>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-card">
+          <h3>ارسال پیام</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>نام</label>
+              <input type="text" placeholder="نام شما">
+            </div>
+            <div class="form-group">
+              <label>ایمیل</label>
+              <input type="email" placeholder="email@example.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>موضوع</label>
+            <input type="text" placeholder="موضوع پیام">
+          </div>
+          <div class="form-group">
+            <label>متن پیام</label>
+            <textarea rows="5" placeholder="پیام خود را بنویسید..."></textarea>
+          </div>
+          <button class="checkout-btn" onclick="alert('پیام ارسال شد!')">ارسال</button>
+        </div>
+        <div class="contact-card">
+          <h3>اطلاعات تماس</h3>
+          <div class="info-row">
+            <div class="info-icon">📞</div>
+            <div>
+              <h4>تلفن</h4>
+              <p>۰۲۱-۸۷۶۵۴۳۲۱</p>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📧</div>
+            <div>
+              <h4>ایمیل</h4>
+              <p>support@onlinemarket.ir</p>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📍</div>
+            <div>
+              <h4>آدرس</h4>
+              <p>تهران، خیابان میرداماد</p>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">🕐</div>
+            <div>
+              <h4>ساعات کاری</h4>
+              <p>۲۴ ساعته، ۷ روز هفته</p>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📱</div>
+            <div>
+              <h4>شبکه‌های اجتماعی</h4>
+              <p>@onlinemarket</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© ۱۴۰۵ آنلاین مارکت. تمامی حقوق محفوظ است.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../shared/js/main.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

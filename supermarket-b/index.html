@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آنلاین مارکت | خرید آنلاین مواد غذایی</title>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-top-bar">
+      <div class="container">
+        <a href="#">تحویل سریع در تهران</a>
+        <a href="#">پشتیبانی: ۰۲۱-۸۷۶۵۴۳۲۱</a>
+      </div>
+    </div>
+    <div class="header-main">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <span class="logo-mark">O</span>
+          آنلاین مارکت
+        </a>
+        <div class="search-wrapper">
+          <input type="text" id="headerSearch" placeholder="جستجوی محصولات، برندها و دسته‌بندی‌ها...">
+          <button class="search-btn">🔍</button>
+        </div>
+        <div class="header-actions">
+          <button class="header-action-btn" onclick="location.href='pages/cart.html'">
+            <span class="icon">🛒</span>
+            <span>سبد خرید</span>
+            <span class="cart-badge" id="cartCount">۰</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="nav-bar">
+      <div class="container">
+        <ul>
+          <li><a href="index.html" class="active">خانه</a></li>
+          <li><a href="pages/shop.html">فروشگاه</a></li>
+          <li><a href="pages/categories.html">دسته‌بندی‌ها</a></li>
+          <li><a href="pages/about.html">درباره ما</a></li>
+          <li><a href="pages/contact.html">تماس با ما</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>خرید <span>آنلاین</span> مواد غذایی</h1>
+      <p>سریع، آسان و مطمئن خرید کنید</p>
+      <div class="hero-search">
+        <input type="text" id="heroSearch" placeholder="چی میخواید پیدا کنید؟">
+        <button class="search-btn">🔍</button>
+      </div>
+      <div class="hero-tags">
+        <span class="hero-tag">میوه تازه</span>
+        <span class="hero-tag">لبنیات</span>
+        <span class="hero-tag">گوشت</span>
+        <span class="hero-tag">نوشیدنی</span>
+        <span class="hero-tag">اسنک</span>
+        <span class="hero-tag">بهداشتی</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="flash-section">
+      <div class="flash-header">
+        <div class="flash-header-left">
+          <h2>🔥 فروش ویژه امروز</h2>
+          <div class="countdown">
+            <span class="countdown-item">۰۸</span>
+            <span class="countdown-sep">:</span>
+            <span class="countdown-item">۴۵</span>
+            <span class="countdown-sep">:</span>
+            <span class="countdown-item">۳۰</span>
+          </div>
+        </div>
+        <a href="pages/shop.html" class="view-all">مشاهده همه ←</a>
+      </div>
+      <div class="product-grid" id="flashProducts"></div>
+    </section>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>دسته‌بندی‌های پرطرفدار</h2>
+        <a href="pages/categories.html" class="view-all">مشاهده همه ←</a>
+      </div>
+      <div class="category-tabs">
+        <a href="pages/shop.html" class="category-tab active">
+          <span class="tab-icon">🍎</span>
+          <span class="tab-label">میوه و سبزی</span>
+        </a>
+        <a href="pages/shop.html" class="category-tab">
+          <span class="tab-icon">🥩</span>
+          <span class="tab-label">گوشت و مرغ</span>
+        </a>
+        <a href="pages/shop.html" class="category-tab">
+          <span class="tab-icon">🧀</span>
+          <span class="tab-label">لبنیات</span>
+        </a>
+        <a href="pages/shop.html" class="category-tab">
+          <span class="tab-icon">🍞</span>
+          <span class="tab-label">نان و شیرینی</span>
+        </a>
+        <a href="pages/shop.html" class="category-tab">
+          <span class="tab-icon">🥤</span>
+          <span class="tab-label">نوشیدنی</span>
+        </a>
+        <a href="pages/shop.html" class="category-tab">
+          <span class="tab-icon">🍫</span>
+          <span class="tab-label">اسنک و شکلات</span>
+        </a>
+        <a href="pages/shop.html" class="category-tab">
+          <span class="tab-icon">🧴</span>
+          <span class="tab-label">بهداشتی</span>
+        </a>
+        <a href="pages/shop.html" class="category-tab">
+          <span class="tab-icon">🏠</span>
+          <span class="tab-label">خانه</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="promo-banner">
+      <div class="promo-content">
+        <h2>۳۰٪ تخفیف خرید اول 🎉</h2>
+        <p>با کد ONLINEMARKET از ۳۰٪ تخفیف ویژه بهره‌مند شوید.</p>
+        <a href="pages/shop.html" class="promo-btn">خرید کنید</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>محصولات پیشنهادی</h2>
+        <a href="pages/shop.html" class="view-all">مشاهده همه ←</a>
+      </div>
+      <div class="product-grid" id="featuredProducts"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>آنلاین مارکت</h3>
+          <p>پلتفرم خرید آنلاین مواد غذایی با هدف ارائه بهترین تجربه خرید برای شما. سریع، آسان و مطمئن.</p>
+        </div>
+        <div>
+          <h3>دسترسی سریع</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">خانه</a></li>
+            <li><a href="pages/shop.html">فروشگاه</a></li>
+            <li><a href="pages/categories.html">دسته‌بندی‌ها</a></li>
+            <li><a href="pages/about.html">درباره ما</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>خدمات</h3>
+          <ul class="footer-links">
+            <li><a href="#">پشتیبانی</a></li>
+            <li><a href="#">شرایط استفاده</a></li>
+            <li><a href="#">حریم خصوصی</a></li>
+            <li><a href="#">همکاری با ما</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>تماس</h3>
+          <ul class="footer-links">
+            <li>📞 ۰۲۱-۸۷۶۵۴۳۲۱</li>
+            <li>📧 support@onlinemarket.ir</li>
+            <li>📍 تهران، میرداماد</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© ۱۴۰۵ آنلاین مارکت. تمامی حقوق محفوظ است.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../shared/js/main.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

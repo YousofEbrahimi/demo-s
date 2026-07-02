@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بازی‌ها | فان پارک</title>
+  <link rel="stylesheet" href="../../shared/css/base.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../index.html" class="logo">فان پارک</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html">خانه</a>
+        <a href="games.html" class="active">بازی‌ها</a>
+        <a href="pricing.html">قیمت‌ها</a>
+        <a href="events.html">رویدادها</a>
+        <a href="about.html">درباره ما</a>
+        <a href="contact.html">تماس</a>
+      </nav>
+      <button class="mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('active')" aria-label="منو"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>بازی‌ها و سرگرمی‌ها</h1>
+      <p>بیش از ۵۰ بازی مهیج برای تمام سنین و سلیقه‌ها</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-buttons">
+        <button class="filter-btn active" onclick="filterGames('all')">همه</button>
+        <button class="filter-btn" onclick="filterGames('thrilling')">هیجانی</button>
+        <button class="filter-btn" onclick="filterGames('family')">خانوادگی</button>
+        <button class="filter-btn" onclick="filterGames('racing')">مسابقه‌ای</button>
+        <button class="filter-btn" onclick="filterGames('tech')">تکنولوژی</button>
+        <button class="filter-btn" onclick="filterGames('water')">آبی</button>
+      </div>
+
+      <div class="attractions-grid" id="gamesGrid">
+        <div class="attraction-card" data-category="thrilling">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/game-thrill1/600/400" alt="قطار هوایی ابری"></div>
+          <div class="attraction-info">
+            <h3>قطار هوایی ابری</h3>
+            <span class="category" style="background: rgba(220,38,38,0.1); color: #DC2626;">هیجانی</span>
+            <p>سرعت بالا و هیجان بی‌نظیر در مسیری پر پیچ و خم با ارتفاع ۳۰ متر</p>
+          </div>
+        </div>
+
+        <div class="attraction-card" data-category="racing">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/game-race1/600/400" alt="ماشین‌سواری الکتریکی"></div>
+          <div class="attraction-info">
+            <h3>ماشین‌سواری الکتریکی</h3>
+            <span class="category" style="background: rgba(59,130,246,0.1); color: #3B82F6;">مسابقه‌ای</span>
+            <p>مسابقه هیجان‌انگیز با ماشین‌های الکتریکی مدرن در پیست حرفه‌ای</p>
+          </div>
+        </div>
+
+        <div class="attraction-card" data-category="water">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/game-water1/600/400" alt="رودخانه خروشان"></div>
+          <div class="attraction-info">
+            <h3>رودخانه خروشان</h3>
+            <span class="category" style="background: rgba(16,185,129,0.1); color: #10B981;">آبی</span>
+            <p>قایق‌سواری مهیج در مسیرهای پر از آبشار و چالش‌های آبی</p>
+          </div>
+        </div>
+
+        <div class="attraction-card" data-category="family">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/game-family1/600/400" alt="قلعه جادویی"></div>
+          <div class="attraction-info">
+            <h3>قلعه جادویی</h3>
+            <span class="category" style="background: rgba(245,158,11,0.1); color: #D97706;">خانوادگی</span>
+            <p>بازی تعاملی برای تمام اعضای خانواده با معماهای جذاب</p>
+          </div>
+        </div>
+
+        <div class="attraction-card" data-category="thrilling">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/game-ferris1/600/400" alt="چرخ و فلک بزرگ"></div>
+          <div class="attraction-info">
+            <h3>چرخ و فلک بزرگ</h3>
+            <span class="category" style="background: rgba(220,38,38,0.1); color: #DC2626;">هیجانی</span>
+            <p>نمای ۳۶۰ درجه از شهر از ارتفاع ۵۰ متری</p>
+          </div>
+        </div>
+
+        <div class="attraction-card" data-category="tech">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/game-tech1/600/400" alt="واقعیت مجازی"></div>
+          <div class="attraction-info">
+            <h3>واقعیت مجازی</h3>
+            <span class="category" style="background: rgba(124,58,237,0.1); color: #7C3AED;">تکنولوژی</span>
+            <p>تجربه دنیای مجازی با عینک‌های پیشرفته و بازی‌های تعاملی</p>
+          </div>
+        </div>
+
+        <div class="attraction-card" data-category="family">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/game-family2/600/400" alt="اسب‌سواری الکترونیکی"></div>
+          <div class="attraction-info">
+            <h3>اسب‌سواری الکترونیکی</h3>
+            <span class="category" style="background: rgba(245,158,11,0.1); color: #D97706;">خانوادگی</span>
+            <p>اسب‌سواری مجازی با حرکات واقعی برای کودکان و بزرگسالان</p>
+          </div>
+        </div>
+
+        <div class="attraction-card" data-category="racing">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/game-race2/600/400" alt="موتورسواری سرعت"></div>
+          <div class="attraction-info">
+            <h3>موتورسواری سرعت</h3>
+            <span class="category" style="background: rgba(59,130,246,0.1); color: #3B82F6;">مسابقه‌ای</span>
+            <p>مسابقه موتورسواری با موتورهای الکتریکی در پیست حرفه‌ای</p>
+          </div>
+        </div>
+
+        <div class="attraction-card" data-category="water">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/game-water2/600/400" alt="پارک آبی"></div>
+          <div class="attraction-info">
+            <h3>پارک آبی</h3>
+            <span class="category" style="background: rgba(16,185,129,0.1); color: #10B981;">آبی</span>
+            <p>سرسره‌های آبی مهیج و استخر موج با امواج مصنوعی</p>
+          </div>
+        </div>
+
+        <div class="attraction-card" data-category="tech">
+          <div class="attraction-img"><img loading="lazy" src="https://picsum.photos/seed/game-tech2/600/400" alt="گیمینگ سنتر"></div>
+          <div class="attraction-info">
+            <h3>گیمینگ سنتر</h3>
+            <span class="category" style="background: rgba(124,58,237,0.1); color: #7C3AED;">تکنولوژی</span>
+            <p>جدیدترین بازی‌های کامپیوتری و کنسولی با تجهیزات حرفه‌ای</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>آماده برای هیجان هستید؟</h2>
+      <p>همین الان بلیط خود را رزرو کنید</p>
+      <a href="pricing.html" class="btn">رزرو بلیط</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© ۱۴۰۵ فان پارک. تمامی حقوق محفوظ است.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../shared/js/main.js"></script>
+  <script>
+    function filterGames(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      document.querySelectorAll('.attraction-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

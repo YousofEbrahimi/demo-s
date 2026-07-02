@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نمایش بهبودهای پروژه | Demo Showcase</title>
+  <link rel="stylesheet" href="shared/css/base.css">
+  <link rel="stylesheet" href="shared/css/enhanced-products.css">
+  <style>
+    :root {
+      --primary: #667eea;
+      --secondary: #764ba2;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+    }
+
+    .showcase-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .showcase-header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: float 20s infinite linear;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
+
+    .showcase-header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .showcase-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .showcase-header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .improvements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 60px 20px;
+    }
+
+    .improvement-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      border-top: 4px solid var(--primary);
+    }
+
+    .improvement-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(102, 126, 234, 0.2);
+    }
+
+    .improvement-card.images {
+      border-top-color: var(--success);
+    }
+
+    .improvement-card.design {
+      border-top-color: var(--warning);
+    }
+
+    .improvement-card.code {
+      border-top-color: var(--danger);
+    }
+
+    .card-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .improvement-card h3 {
+      color: #1e293b;
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .improvement-card p {
+      color: #64748b;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .features-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .features-list li {
+      padding: 8px 0;
+      color: #475569;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .features-list li:last-child {
+      border-bottom: none;
+    }
+
+    .features-list li::before {
+      content: '✓ ';
+      color: var(--success);
+      font-weight: bold;
+      margin-left: 8px;
+    }
+
+    .sample-section {
+      padding: 60px 20px;
+      background: white;
+    }
+
+    .sample-section h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, var(--primary)15, var(--secondary)15);
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 20px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      color: #64748b;
+      margin-top: 5px;
+    }
+
+    .button-group {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 15px 40px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+      margin: 10px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+    }
+
+    .footer-section {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .footer-section p {
+      margin: 10px 0;
+      opacity: 0.9;
+    }
+  </style>
+  <script src="shared/js/main.js"></script>
+  <script src="shared/js/image-replacer.js"></script>
+</head>
+<body>
+
+<div class="showcase-header">
+  <h1>🎉 بهبودهای پروژه‌های دمو</h1>
+  <p>تصاویر واقعی، طراحی مدرن، و انیمیشن‌های زیبا</p>
+</div>
+
+<div class="container">
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-number">180+</div>
+      <div class="stat-label">تصویر Unsplash</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">8</div>
+      <div class="stat-label">پروژه بهبود یافته</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">50+</div>
+      <div class="stat-label">انیمیشن و Effect</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Responsive</div>
+    </div>
+  </div>
+</div>
+
+<div class="improvements-grid">
+  <div class="improvement-card images">
+    <div class="card-icon">🖼️</div>
+    <h3>تصاویر واقعی</h3>
+    <p>تمام تصاویر Picsum generic به تصاویر واقعی و پروفشنال Unsplash تغییر داده شدند:</p>
+    <ul class="features-list">
+      <li>سوپرمارکت: 16 محصول با تصاویر واقعی</li>
+      <li>تجهیزات ورزشی: 12 محصول حرفه‌ای</li>
+      <li>قطعات خودرو: 6 قطعه واقعی</li>
+      <li>سالن زیبایی: 6 خدمت جذاب</li>
+    </ul>
+  </div>
+
+  <div class="improvement-card design">
+    <div class="card-icon">🎨</div>
+    <h3>طراحی مدرن</h3>
+    <p>CSS جدید با انیمیشن‌ها و اثرات بصری زیبا:</p>
+    <ul class="features-list">
+      <li>Gradient backgrounds و badges</li>
+      <li>Smooth hover animations</li>
+      <li>Dynamic shadow effects</li>
+      <li>Pulse animation برای badges</li>
+      <li>Responsive grid layout</li>
+    </ul>
+  </div>
+
+  <div class="improvement-card code">
+    <div class="card-icon">⚙️</div>
+    <h3>کد منظم</h3>
+    <p>بهبود ساختار و سازمان‌دهی کد:</p>
+    <ul class="features-list">
+      <li>Image replacement system خودکار</li>
+      <li>CSS reusable و maintainable</li>
+      <li>Image mapping centralized</li>
+      <li>Performance optimized</li>
+    </ul>
+  </div>
+</div>
+
+<div class="sample-section">
+  <h2>نمونه محصولات</h2>
+  <div class="container">
+    <div class="product-grid">
+      <!-- نمونه کارت محصول -->
+      <div class="product-card">
+        <span class="product-badge">محبوب</span>
+        <div class="product-image" style="background: linear-gradient(135deg, #f5f7fa, #e8ecf1); padding-top: 75%; position: relative; border-radius: 12px; overflow: hidden; margin-bottom: 15px;">
+          <img src="https://picsum.photos/seed/grocery-apple/300/300" alt="سیب قرمز" loading="lazy" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="product-info">
+          <h3>سیب قرمز ۱ کیلو</h3>
+          <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 1.25rem; font-weight: 700; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">۸۵,۰۰۰ تومان</span>
+            <button style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: 600;">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="product-badge">جدید</span>
+        <div class="product-image" style="background: linear-gradient(135deg, #f5f7fa, #e8ecf1); padding-top: 75%; position: relative; border-radius: 12px; overflow: hidden; margin-bottom: 15px;">
+          <img src="https://picsum.photos/seed/gym-treadmill/300/300" alt="تردمیل" loading="lazy" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="product-info">
+          <h3>تردمیل حرفه‌ای TF-500</h3>
+          <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 1.25rem; font-weight: 700; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">۲۵,۰۰۰,۰۰۰ تومان</span>
+            <button style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: 600;">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-image" style="background: linear-gradient(135deg, #f5f7fa, #e8ecf1); padding-top: 75%; position: relative; border-radius: 12px; overflow: hidden; margin-bottom: 15px;">
+          <img src="https://picsum.photos/seed/autopart-tire/300/300" alt="لاستیک" loading="lazy" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="product-info">
+          <h3>لاستیک ۲۰۵/۶۵R۱۶</h3>
+          <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 1.25rem; font-weight: 700; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">۲,۵۰۰,۰۰۰ تومان</span>
+            <button style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: 600;">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="button-group">
+  <h2 style="margin-bottom: 30px;">مشاهده پروژه‌ها</h2>
+  <a href="supermarket-a/index.html" class="btn-primary">فروشگاه سوپرمارکت</a>
+  <a href="gym-equipment-a/index.html" class="btn-primary">تجهیزات ورزشی</a>
+  <a href="auto-parts-a/index.html" class="btn-primary">قطعات خودرو</a>
+  <a href="beauty-salon-a/index.html" class="btn-primary">سالن زیبایی</a>
+</div>
+
+<div class="footer-section">
+  <h3>✨ پروژه بهبود شده</h3>
+  <p>تمام تصاویر اکنون از Unsplash استفاده می‌کنند</p>
+  <p>طراحی مدرن و انیمیشن‌های زیبا اضافه شده‌اند</p>
+  <p style="margin-top: 20px; opacity: 0.8;">نسخه بهبود شده • ۱ مهر ۱۴۰۵</p>
+</div>
+
+</body>
+</html>

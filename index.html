@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نمونه‌کارهای طراحی وب‌سایت | ۱۶ سایت حرفه‌ای</title>
+  <link rel="stylesheet" href="shared/css/base.css">
+  <style>
+    * { box-sizing: border-box; }
+    
+    body {
+      margin: 0; font-family: 'Vazirmatn', sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff; min-height: 100vh;
+    }
+    
+    /* Animated Background */
+    .bg-animated {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(-45deg, #0f172a, #1e293b, #334155, #1e40af);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      z-index: -1;
+    }
+    
+    /* Floating Particles */
+    .particles {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      overflow: hidden; z-index: -1;
+    }
+    .particle {
+      position: absolute; width: 4px; height: 4px; background: rgba(255,255,255,0.1);
+      border-radius: 50%; animation: float 20s infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.5; }
+      90% { opacity: 0.5; }
+      100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+    }
+    
+    /* Hero Section */
+    .hero {
+      min-height: 50vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 80px 20px 40px;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 900;
+      margin-bottom: 20px; background: linear-gradient(135deg, #fff, #94a3b8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: fadeInUp 1s ease-out;
+    }
+    .hero .subtitle {
+      font-size: clamp(1rem, 2vw, 1.5rem); color: #94a3b8;
+      margin-bottom: 16px; animation: fadeInUp 1s ease-out 0.2s both;
+    }
+    .hero .stats {
+      display: flex; gap: 48px; margin-top: 32px;
+      animation: fadeInUp 1s ease-out 0.4s both;
+    }
+    .hero .stat {
+      text-align: center;
+    }
+    .hero .stat-number {
+      font-size: 2.5rem; font-weight: 900;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero .stat-label {
+      font-size: 0.9rem; color: #64748b; margin-top: 4px;
+    }
+    
+    /* Section Divider */
+    .section-divider {
+      padding: 60px 0 40px; text-align: center;
+      position: relative;
+    }
+    .section-divider::before {
+      content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 200px; height: 1px; background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+    }
+    .section-divider h2 {
+      font-size: 1.5rem; font-weight: 700; color: #fff;
+      display: inline-block; padding: 0 24px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    
+    /* Sites Grid */
+    .sites-container {
+      max-width: 1400px; margin: 0 auto; padding: 0 24px 80px;
+    }
+    .sites-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 28px;
+    }
+    
+    /* Site Card - Enhanced */
+    .site-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px; padding: 32px; text-align: right;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative; overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+    .site-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      transform: scaleX(0); transition: transform 0.4s ease;
+    }
+    .site-card:hover::before { transform: scaleX(1); }
+    .site-card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(59, 130, 246, 0.3);
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.4), 0 0 0 1px rgba(59,130,246,0.2);
+    }
+    
+    /* Card Icon */
+    .site-card .icon {
+      width: 64px; height: 64px; margin-bottom: 20px;
+      background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(139,92,246,0.2));
+      border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; transition: all 0.3s ease;
+    }
+    .site-card:hover .icon {
+      transform: scale(1.1) rotate(-5deg);
+      background: linear-gradient(135deg, rgba(59,130,246,0.3), rgba(139,92,246,0.3));
+    }
+    
+    .site-card h3 {
+      font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; color: #fff;
+    }
+    
+    /* Badges */
+    .site-card .badges {
+      display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .site-card .badge {
+      padding: 6px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+      background: rgba(59,130,246,0.15); color: #60a5fa;
+      border: 1px solid rgba(59,130,246,0.3);
+    }
+    .site-card .badge.premium {
+      background: rgba(251,191,36,0.15); color: #fbbf24;
+      border-color: rgba(251,191,36,0.3);
+    }
+    
+    .site-card p {
+      font-size: 0.9rem; color: #94a3b8; margin-bottom: 24px; line-height: 1.8;
+    }
+    
+    /* Demo Button */
+    .site-card .btn-demo {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white; border-radius: 12px; font-size: 0.9rem; font-weight: 600;
+      transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(59,130,246,0.3);
+      text-decoration: none;
+    }
+    .site-card .btn-demo:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(59,130,246,0.4);
+    }
+    .site-card .btn-demo svg {
+      width: 18px; height: 18px; transition: transform 0.3s ease;
+    }
+    .site-card:hover .btn-demo svg {
+      transform: translateX(-4px);
+    }
+    
+    /* Footer */
+    .footer {
+      text-align: center; padding: 48px 24px; border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer p { color: #64748b; font-size: 0.9rem; }
+    
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero { min-height: 40vh; padding: 60px 20px 30px; }
+      .hero .stats { gap: 24px; }
+      .hero .stat-number { font-size: 2rem; }
+      .sites-grid { grid-template-columns: 1fr; }
+      .sites-container { padding: 0 16px 60px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-animated"></div>
+  <div class="particles">
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 40%; animation-delay: 6s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 8s;"></div>
+    <div class="particle" style="left: 60%; animation-delay: 10s;"></div>
+    <div class="particle" style="left: 70%; animation-delay: 12s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 14s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 16s;"></div>
+  </div>
+
+  <section class="hero">
+    <h1>نمونه‌کارهای طراحی وب‌سایت</h1>
+    <p class="subtitle">۱۶ سایت حرفه‌ای برای ۸ صنف مختلف — هر صنف ۲ طرح متفاوت</p>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-number">۱۶</div>
+        <div class="stat-label">وب‌سایت</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">۸</div>
+        <div class="stat-label">صنف</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">۰</div>
+        <div class="stat-label">اموجی</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sites-container">
+    <!-- مشاور املاک -->
+    <div class="section-divider"><h2>مشاور املاک</h2></div>
+    <div class="sites-grid">
+      <div class="site-card">
+        <div class="icon">🏠</div>
+        <div class="badges"><span class="badge">طرح اول</span><span class="badge">مپ‌محور</span></div>
+        <h3>سبز ملک — مُدرن مَپ‌محور</h3>
+        <p>نقشه تعاملی به‌عنوان المان اصلی، جستجوی هوشمند روی نقشه، فیلتر پیشرفته املاک</p>
+        <a href="real-estate-a/index.html" class="btn-demo">
+          مشاهده سایت
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+      </div>
+      <div class="site-card">
+        <div class="icon">✨</div>
+        <div class="badges"><span class="badge">طرح دوم</span><span class="badge premium">لوکس</span></div>
+        <h3>لوکس ملک — کلاسیک فاخر</h3>
+        <p>حس اعتماد و لوکس بودن، تایپوگرافی فاخر، انیمیشن‌های ظریف و ویدیوهای پس‌زمینه</p>
+        <a href="real-estate-b/index.html" class="btn-demo">
+          مشاهده سایت
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- خانه‌بازی -->
+    <div class="section-divider"><h2>خانه‌بازی / شهربازی</h2></div>
+    <div class="sites-grid">
+      <div class="site-card">
+        <div class="icon">🎢</div>
+        <div class="badges"><span class="badge">طرح اول</span><span class="badge">رنگارنگ</span></div>
+        <h3>فان پارک — هیجان رنگارنگ</h3>
+        <p>رنگ‌های شاد، فرم‌های گرد، انیمیشن‌های پرانرژی، رزرو بلیط آنلاین</p>
+        <a href="playground-a/index.html" class="btn-demo">
+          مشاهده سایت
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+      </div>
+      <div class="site-card">
+        <div class="icon">🎭</div>
+        <div class="badges"><span class="badge">طرح دوم</span><span class="badge">غوطه‌وری</span></div>
+        <h3>اکسپارک — تجربه غوطه‌وری</h3>
+        <p>ویدیو تمام‌صفحه، پارالاکس، طراحی سینمایی با تمرکز روی تجربه کاربری</p>
+        <a href="playground-b/index.html" class="btn-demo">
+          مشاهده سایت
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- کافه‌گیم -->
+    <div class="section-divider"><h2>کافه‌گیم / گیم‌نت</h2></div>
+    <div class="sites-grid">
+      <div class="site-card">
+        <div class="icon">🎮</div>
+        <div class="badges"><span class="badge">طرح اول</span><span class="badge">نئون</span></div>
+        <h3>نئون گیمینگ — سایبرپانک</h3>
+        <p>فضای تاریک با نورهای نئون، افکت‌های گلیچ، حس بازی ویدیویی</p>
+        <a href="gaming-cafe-a/index.html" class="btn-demo">
+          مشاهده سایت
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+      </div>
+      <div class="site-card">
+        <div class="icon">🕹️</div>
+        <div class="badges"><span class="badge">طرح دوم</span><span class="badge">مینیمال</span></div>
+        <h3>لول آپ — مینیمال حرفه‌ای</h3>
+        <p>تمیز و حرفه‌ای با المان‌های ظریف گیمینگ، داشبورد-مانند</p>
+        <a href="gaming-cafe-b/index.html" class="btn-demo">
+          مشاهده سایت
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- قطعات خودرو -->
+    <div class="section-divider"><h2>فروش قطعات خودرو</h2></div>
+    <div class="sites-grid">
+      <div class="site-card">
+        <div class="icon">🔧</div>
+        <div class="badges"><span class="badge">طرح اول</span><span class="badge">صنعتی</span><span class="badge premium">+ترب</span></div>
+        <h3>پارت کالا — صنعتی کاتالوگی</h3>
+        <p>حس فنی و تخصصی، فیلتر پیشرفته خودرو، جدول مشخصات فنی، اتصال به ترب</p>
+        <a href="auto-parts-a/index.html" class="btn-demo">
+          مشاهده سایت
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+      </div>
+      <div class="site-card">
+        <div class="icon">⚡</div>
+        <div class="badges"><span class="badge">طرح دوم</span><span class="badge">مدرن</span><span class="badge premium">+ترب</span></div>
+        <h3>آتو پارت — مدرن فروشگاهی</h3>
+        <p>فروشگاه آنلاین مدرن، مقایسه محصولات، راهنمای نصب، اتصال به ترب</p>
+        <a href="auto-parts-b/index.html" class="btn-demo">
+          مشاهده سایت
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- لوازم بدنسازی -->
+    <div class="section-divider"><h2>فروش لوازم بدنسازی</h2></div>
+    <div class="sites-grid">
+      <div class="site-card">
+        <div class="icon">💪</div>
+        <div class="badges"><span class="badge">طرح اول</span><span class="badge">انرژیک</span><span class="badge premium">+ترب</span></div>
+        <h3>پاور فیتنس — انرژیک ورزشی</h3>
+        <p>حس قدرت و انرژی، تصاویر ۳۶۰ درجه محصولات، مقایسه و راهنمای خرید</p>
+        <a href="gym-equipment-a/index.html" class="btn-demo">
+          مشاهده سایت
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+      </div>
+      <div class="site-card">
+        <div class="icon">🧘</div>
+        <div class="badges"><span class="badge">طرح دوم</span><span class="badge premium">پریمیوم</span><span class="badge premium">+ترب</span></div>
+        <h3>المپیک شاپ — پریمیوم مینیمال</h3>
+        <p>حس لوکس و حرفه‌ای، فضای سفید زیاد، تجربه خرید پریمیوم</p>
+        <a href="gym-equipment-b/index.html" class="btn-demo">
+          مشاهده سایت
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- آرایشگاه -->
+    <div class="section-divider"><h2>آرایشگاه / سالن زیبایی</h2></div>
+    <div class="sites-grid">
+      <div class="site-card">
+        <div class="icon">💅</div>
+        <div class="badges"><span class="badge">طرح اول</span><span class="badge premium">لوکس</span></div>
+        <h3>گلدن بیوتی — لوکس زنانه</h3>
+        <p>حس لوکس و زیبا، رنگ‌های صورتی و طلایی، رزرو نوبت آنلاین، گالری نمونه کار</p>
+        <a href="beauty-salon-a/index.html" class="btn-demo">
+          مشاهده سایت
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+      </div>
+      <div class="site-card">
+        <div class="icon">✂️</div>
+        <div class="badges"><span class="badge">طرح دوم</span><span class="badge">مینیمال</span></div>
+        <h3>استودیو — مینیمال حرفه‌ای</h3>
+        <p>تمیز و مدرن، مشکی و سفید، مناسب سالن مردانه و زنانه، سیستم نوبت‌دهی</p>
+        <a href="beauty-salon-b/index.html" class="btn-demo">
+          مشاهده سایت
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- سوپرمارکت -->
+    <div class="section-divider"><h2>سوپرمارکت / فروشگاه مواد غذایی</h2></div>
+    <div class="sites-grid">
+      <div class="site-card">
+        <div class="icon">🛒</div>
+        <div class="badges"><span class="badge">طرح اول</span><span class="badge">تازه و رنگارنگ</span></div>
+        <h3>فرش مارکت — تازه و رنگارنگ</h3>
+        <p>حس تازگی و بازار، دسته‌بندی بصری، جستجوی سریع، تخفیف‌های ویژه</p>
+        <a href="supermarket-a/index.html" class="btn-demo">
+          مشاهده سایت
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+      </div>
+      <div class="site-card">
+        <div class="icon">🏪</div>
+        <div class="badges"><span class="badge">طرح دوم</span><span class="badge">اولترامدرن</span></div>
+        <h3>آنلاین مارکت — مدرن مینیمال</h3>
+        <p>فروشگاه مدرن Search-first، جستجوی هوشمند، مقایسه قیمت، لیست خرید مجدد</p>
+        <a href="supermarket-b/index.html" class="btn-demo">
+          مشاهده سایت
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- پنل‌های کاربری -->
+    <div class="section-divider"><h2>پنل‌های کاربری</h2></div>
+    <div class="sites-grid">
+      <div class="site-card">
+        <div class="icon">⚙️</div>
+        <div class="badges"><span class="badge">پنل ادمین</span><span class="badge">داشبورد</span></div>
+        <h3>پنل مدیریت — داشبورد جامع</h3>
+        <p>داشبورد با نمودارها و آمار، مدیریت کاربران/محصولات/سفارشات، گزارش‌گیری</p>
+        <a href="admin-panel/index.html" class="btn-demo">
+          مشاهده پنل
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+      </div>
+      <div class="site-card">
+        <div class="icon">👤</div>
+        <div class="badges"><span class="badge">پنل کاربر</span><span class="badge">پورتال</span></div>
+        <h3>پنل کاربر — پورتال مشتری</h3>
+        <p>خلاصه سفارشات، پیگیری وضعیت، علاقه‌مندی‌ها، مدیریت پروفایل</p>
+        <a href="user-panel/index.html" class="btn-demo">
+          مشاهده پنل
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© ۱۴۰۵ تمامی حقوق محفوظ است | طراحی شده با ❤️ برای جذب مشتری</p>
+  </footer>
+
+  <script src="shared/js/main.js"></script>
+</body>
+</html>
