@@ -18,6 +18,7 @@
   --shadow-lg: 0 10px 40px rgba(0,0,0,.5);
   --shadow-xl: 0 20px 60px rgba(0,0,0,.6);
   --shadow-gold: 0 4px 30px rgba(184,134,11,.15);
+  --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 body {
@@ -41,15 +42,37 @@ body {
 
 /* ============ HEADER ============ */
 .header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
   background: rgba(13,13,26,.92);
   border-bottom: 1px solid rgba(184,134,11,.15);
   backdrop-filter: blur(20px);
+  transition: var(--transition);
 }
 .header.scrolled {
   box-shadow: 0 4px 30px rgba(0,0,0,.5);
   border-bottom: 1px solid rgba(184,134,11,.3);
 }
-.logo { font-size: 1.4rem; font-weight: 800; }
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text);
+}
 .logo-icon {
   width: 44px; height: 44px;
   background: var(--gold-gradient);
@@ -57,13 +80,27 @@ body {
   border-radius: 10px;
   font-size: .9rem;
   font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 .nav a {
   color: #a0998f;
   font-size: .9rem;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: var(--transition);
   letter-spacing: .02em;
 }
-.nav a:hover, .nav a.active { color: var(--gold-light); }
+.nav a:hover, .nav a.active {
+  color: var(--gold-light);
+  background: rgba(184,134,11,.08);
+}
 .nav-cta {
   background: var(--gold-gradient) !important;
   color: #0d0d1a !important;
@@ -72,9 +109,21 @@ body {
 }
 .nav-cta:hover {
   box-shadow: var(--shadow-gold);
+  transform: translateY(-1px);
+}
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  cursor: pointer;
 }
 .mobile-toggle span {
+  width: 24px;
+  height: 2px;
   background: var(--text);
+  border-radius: 2px;
+  transition: var(--transition);
 }
 .nav.active {
   background: #141428;
@@ -82,6 +131,8 @@ body {
 
 /* ============ HERO ============ */
 .hero {
+  padding-top: 160px;
+  padding-bottom: 100px;
   background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 40%, #0d0d1a 100%);
   position: relative;
   overflow: hidden;
@@ -457,26 +508,45 @@ body {
   background: #080814;
   color: #8a8378;
   border-top: 1px solid rgba(184,134,11,.1);
+  padding: 60px 0 0;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 40px;
+  margin-bottom: 40px;
 }
 .footer h4 {
   color: var(--gold-light);
   font-size: .85rem;
   letter-spacing: .06em;
+  margin-bottom: 16px;
 }
 .footer p {
   font-size: .85rem;
   line-height: 1.9;
 }
+.footer ul {
+  list-style: none;
+}
+.footer ul li {
+  margin-bottom: 10px;
+}
 .footer ul a {
   color: #8a8378;
   font-size: .85rem;
+  transition: var(--transition);
 }
 .footer ul a:hover {
   color: var(--gold-light);
 }
 .footer-bottom {
   border-top: 1px solid rgba(184,134,11,.1);
+  padding: 20px 0;
+  margin-top: 40px;
+  text-align: center;
   color: #5a5550;
+  font-size: .85rem;
 }
 .footer-logo {
   display: flex;
@@ -863,11 +933,24 @@ body {
   margin: 0 auto 16px;
 }
 
+/* ============ ANIMATIONS ============ */
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease forwards;
+  opacity: 0;
+}
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* ============ RESPONSIVE ============ */
 @media (max-width: 1024px) {
   .hero h1 { font-size: 2.5rem; }
   .hero h1 .gold-text { font-size: 2.5rem; }
   .story-section { grid-template-columns: 1fr; gap: 40px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 768px) {
   .hero h1 { font-size: 2rem; }
@@ -878,6 +961,39 @@ body {
   .cta-inner h2 { font-size: 1.8rem; }
   .search-box { padding: 20px; }
   .form-card { padding: 24px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+
+  .mobile-toggle {
+    display: flex;
+  }
+  .nav {
+    display: none;
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #141428;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px;
+    gap: 4px;
+    overflow-y: auto;
+    z-index: 999;
+  }
+  .nav.active {
+    display: flex;
+  }
+  .nav a {
+    padding: 14px 16px;
+    font-size: 1rem;
+    border-radius: 10px;
+  }
+  .nav-cta {
+    margin-top: 16px;
+    text-align: center;
+    padding: 14px !important;
+  }
 }
 
 /* ============ PAGINATION ============ */

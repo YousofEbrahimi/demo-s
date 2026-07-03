@@ -26,9 +26,9 @@
           <button class="search-btn">🔍</button>
         </div>
         <div class="header-actions">
-          <button class="header-action-btn" onclick="location.href='cart.html'">
-            <span class="icon">🛒</span>
-            <span>سبد خرید</span>
+           <button class="header-action-btn" onclick="location.href='cart.html'">
+             <img src="https://picsum.photos/seed/supermarket-cart/24/24" alt="سبد" style="width:24px;height:24px;object-fit:cover;">
+             <span>سبد خرید</span>
             <span class="cart-badge" id="cartCount">۰</span>
           </button>
         </div>
@@ -54,7 +54,7 @@
     <div class="checkout-layout">
       <div>
         <div class="form-card">
-          <h3>📍 اطلاعات ارسال</h3>
+           <h3><img src="https://picsum.photos/seed/location-icon/24/24" alt="مکان" style="width:24px;height:24px;vertical-align:middle;object-fit:cover;"> اطلاعات ارسال</h3>
           <div class="form-row">
             <div class="form-group">
               <label>نام و نام خانوادگی</label>
@@ -86,25 +86,25 @@
         </div>
 
         <div class="form-card">
-          <h3>🕐 زمان تحویل</h3>
+           <h3><img src="https://picsum.photos/seed/clock-icon/24/24" alt="ساعت" style="width:24px;height:24px;vertical-align:middle;object-fit:cover;"> زمان تحویل</h3>
           <div class="delivery-grid">
             <div class="delivery-option active" onclick="selectDel(this)">
-              <div class="d-icon">⚡</div>
+               <div class="d-icon"><img src="https://picsum.photos/seed/lightning-bolt/32/32" alt="سریع" style="width:32px;height:32px;object-fit:cover;"></div>
               <h4>فوری (۱-۲ ساعت)</h4>
               <p>ارسال با پیک</p>
             </div>
             <div class="delivery-option" onclick="selectDel(this)">
-              <div class="d-icon">🚚</div>
+               <div class="d-icon"><img src="https://picsum.photos/seed/delivery-truck/32/32" alt="ارسال" style="width:32px;height:32px;object-fit:cover;"></div>
               <h4>فردا</h4>
               <p>ارسال عادی</p>
             </div>
             <div class="delivery-option" onclick="selectDel(this)">
-              <div class="d-icon">📅</div>
+               <div class="d-icon"><img src="https://picsum.photos/seed/calendar-icon/32/32" alt="تقویم" style="width:32px;height:32px;object-fit:cover;"></div>
               <h4>زمان‌بندی شده</h4>
               <p>انتخاب ساعت</p>
             </div>
             <div class="delivery-option" onclick="selectDel(this)">
-              <div class="d-icon">🏪</div>
+               <div class="d-icon"><img src="https://picsum.photos/seed/store-icon/32/32" alt="فروشگاه" style="width:32px;height:32px;object-fit:cover;"></div>
               <h4>حضوری</h4>
               <p>شعب نزدیک</p>
             </div>
@@ -112,19 +112,19 @@
         </div>
 
         <div class="form-card">
-          <h3>💳 روش پرداخت</h3>
+           <h3><img src="https://picsum.photos/seed/credit-card/24/24" alt="پرداخت" style="width:24px;height:24px;vertical-align:middle;object-fit:cover;"> روش پرداخت</h3>
           <div class="payment-list">
             <label class="payment-item active">
               <input type="radio" name="pay" value="online" checked>
-              <span>💳 پرداخت آنلاین</span>
+               <span><img src="https://picsum.photos/seed/credit-card/16/16" alt="پرداخت" style="width:16px;height:16px;vertical-align:middle;object-fit:cover;"> پرداخت آنلاین</span>
             </label>
             <label class="payment-item">
               <input type="radio" name="pay" value="card">
-              <span>📱 کارت به کارت</span>
+               <span><img src="https://picsum.photos/seed/mobile-phone/16/16" alt="موبایل" style="width:16px;height:16px;vertical-align:middle;object-fit:cover;"> کارت به کارت</span>
             </label>
             <label class="payment-item">
               <input type="radio" name="pay" value="cod">
-              <span>💵 نقدی در محل</span>
+               <span><img src="https://picsum.photos/seed/cash-money/16/16" alt="نقدی" style="width:16px;height:16px;vertical-align:middle;object-fit:cover;"> نقدی در محل</span>
             </label>
           </div>
         </div>
@@ -182,7 +182,7 @@
     }
 
     function placeOrder() {
-      alert('سفارش شما ثبت شد! 🎉');
+       alert('سفارش شما ثبت شد!');
       localStorage.removeItem('onlinemarket_cart');
       window.location.href = '../index.html';
     }
